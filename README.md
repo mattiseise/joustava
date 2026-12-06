@@ -21,7 +21,8 @@ Kun muutos on `main`-haarassa, GitHub Pages päivittää sivun noin minuutissa.
 
 ## Muut tiedostot
 
-- `logot/bc.svg` on Business Collegen logo.
+- `logot/bc-vaaka-luumu.svg` on Business Collegen logo brand bookista (versio 2.1). `logot/bc.svg` on vanha, bc.fi-sivuston logo.
+- Ilme noudattaa Business Collegen brand bookia 2.1: värit, fontit (Bricolage Grotesque ja Gotham, verkossa Montserrat) ja tähtielementti tulevat BC Design Systemistä.
 - `artifaktiksi.py` tekee sivusta Claude-artifaktin lähteen: `python artifaktiksi.py index.html sivu.html`. Tiedostoa `sivu.html` ei versioida.
 
 ## Lähteet

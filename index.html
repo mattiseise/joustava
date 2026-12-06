@@ -9,31 +9,37 @@
 <meta property="og:title" content="Joustava opiskeluryhmä">
 <meta property="og:description" content="Sama tutkinto ja sama osaaminen kuin muissakin ryhmissä. Joustavuus näkyy tahdissa, työskentelytavoissa ja ohjauksessa.">
 <title>Joustava opiskeluryhmä</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Montserrat:wght@400..700&display=swap">
 <style>
-/* Layout: viininpunainen kansikaista, sen alla yksi 1120 px:n palsta, jossa leipäteksti pysyy noin 68 merkin
-   levyisenä. Jokainen osio alkaa lyhyellä viivalla, versaaliotsakkeella ja kursiivilla serif-otsikolla, kuten
-   Joustava-esityksen diat. Esityksen kaksi väliotsikkodiaa ovat koko leveyden viininpunaisia kaistoja.
-   Ei pyöristyksiä, ei varjoja. */
+/* Ilme: Business Collegen brand book 2.1 (BC Design System). Luumu kansi ja kaistat, höyry pohjana,
+   Bricolage Grotesque -otsikot ja Gotham (verkossa Montserrat) leipätekstinä. Tähti on luettelomerkki,
+   korostuslaatikon ja noston merkki sekä kannen pääelementti. Ei liukuvärejä, ei varjoja, ei pyöristyksiä
+   paitsi pilleripainikkeissa. Jokainen osio alkaa lyhyellä viivalla, versaaliotsakkeella ja otsikolla. */
 :root {
-  --bg: #F4ECDD;
-  --bg-2: #EADFC9;
-  --ink: #1F1813;
-  --ink-soft: #4A3E36;
-  --brand: #69013B;
-  --hairline: rgba(31, 24, 19, .16);
-  --band: #69013B;
-  --on-band: #F4ECDD;
-  --on-band-soft: rgba(244, 236, 221, .84);
-  --band-line: rgba(244, 236, 221, .28);
-  --focus: #9C7A3A;
-  --logo-plate: #F4ECDD;
-  --plate-brand: #69013B;
-  --plate-hover: rgba(105, 1, 59, .08);
+  --luumu: #3F1424;
+  --laventeli: #C3B4D9;
+  --taivas: #AAC1D7;
+  --voi: #FFF8BB;
+  --mustaherukka: #2D1F21;
+  --hiekka: #EAE3DA;
+  --hoyry: #F4F5F2;
+  --musta: #000000;
 
-  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --display-lh: 1.12; /* Ä- ja Ö-pisteet eivät saa osua ylempään riviin */
+  --bg: var(--hoyry);
+  --bg-2: var(--hiekka);
+  --ink: var(--musta);
+  --ink-soft: var(--mustaherukka);
+  --brand: var(--luumu);
+  --hairline: rgba(63, 20, 36, .2);
+  --focus: var(--luumu);
+  --logo-plate: var(--hoyry);
+  --plate-brand: var(--luumu);
+  --plate-hover: rgba(63, 20, 36, .08);
+
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --sans: Gotham, "Gotham SSm", Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --display-lh: 1.1; /* Ä- ja Ö-pisteet eivät saa osua ylempään riviin */
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z'/%3E%3C/svg%3E");
   --col: 1120px;
   --measure: 68ch;
   --gutter-l: max(20px, env(safe-area-inset-left, 0px));
@@ -41,24 +47,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1B1511;
-    --bg-2: #2A211B;
-    --ink: #F4ECDD;
-    --ink-soft: #CDBFA8;
-    --brand: #EBAACB;
-    --hairline: rgba(244, 236, 221, .2);
-    --focus: #D9B872;
+    --bg: var(--mustaherukka);
+    --bg-2: var(--luumu);
+    --ink: var(--hoyry);
+    --ink-soft: var(--hiekka);
+    --brand: var(--laventeli);
+    --hairline: rgba(244, 245, 242, .2);
+    --focus: var(--voi);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1B1511;
-  --bg-2: #2A211B;
-  --ink: #F4ECDD;
-  --ink-soft: #CDBFA8;
-  --brand: #EBAACB;
-  --hairline: rgba(244, 236, 221, .2);
-  --focus: #D9B872;
+  --bg: var(--mustaherukka);
+  --bg-2: var(--luumu);
+  --ink: var(--hoyry);
+  --ink-soft: var(--hiekka);
+  --brand: var(--laventeli);
+  --hairline: rgba(244, 245, 242, .2);
+  --focus: var(--voi);
   color-scheme: dark;
 }
 
@@ -71,7 +77,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 .wrap {
@@ -82,8 +88,9 @@ body {
 }
 a { color: var(--brand); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 p, ul, ol, h1, h2, h3 { margin: 0; }
+strong, b { font-weight: 700; }
 
 .caps {
   font-size: .8125rem;
@@ -91,86 +98,100 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.rule { width: 92px; height: 2px; background: var(--brand); }
+.rule { width: 96px; height: 3px; background: var(--brand); }
+/* Tähti piirretään maskilla, joten se saa värinsä taustaväristä. */
+.star-mark {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
 
-/* Logo. Pohja pysyy vaaleana myös tummassa teemassa, koska logo on omissa väreissään. */
-.logos { background: var(--logo-plate); }
+/* Logo. Pohja pysyy vaaleana myös tummassa teemassa, koska logo on luumu. */
+.logos { background: var(--logo-plate); border-bottom: 1px solid rgba(63, 20, 36, .12); }
 .logos .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-block: 14px;
+  padding-block: 16px;
 }
 .logos img { display: block; width: auto; max-width: 100%; height: clamp(22px, 3.2vw, 30px); }
 .logos :focus-visible { outline-color: var(--plate-brand); }
 
-/* Näkökulman vaihto: sama ryhmä opiskelijalle kerrottuna ja ryhmän yleisesittelynä */
+/* Näkökulman vaihto pilleripainikkeina: sama ryhmä opiskelijalle kerrottuna ja ryhmän yleisesittelynä */
 [hidden] { display: none !important; }
-.switch { display: flex; flex-wrap: wrap; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch a {
-  padding: 9px 14px;
-  border: 1px solid var(--plate-brand);
+  padding: 9px 18px;
+  border: 2px solid var(--plate-brand);
+  border-radius: 999px;
   color: var(--plate-brand);
   font: 600 .75rem/1.2 var(--sans);
   letter-spacing: .1em;
   text-transform: uppercase;
   text-decoration: none;
 }
-.switch a + a { margin-left: -1px; }
 .switch a:hover { background: var(--plate-hover); }
 .switch a[aria-current="page"] { background: var(--plate-brand); color: var(--logo-plate); }
 
-/* Kansi */
-.cover {
-  background:
-    radial-gradient(100% 80% at 100% 0%, rgba(0, 0, 0, .22), transparent 60%),
-    radial-gradient(60% 60% at 0% 100%, rgba(255, 225, 180, .08), transparent 60%),
-    var(--band);
-  color: var(--on-band);
-}
+/* Kansi: luumu pinta, laventeli tähti oikealla */
+.cover { background: var(--luumu); color: var(--hoyry); overflow: hidden; }
 .cover .wrap { padding-block: clamp(40px, 7vw, 84px) clamp(32px, 5vw, 56px); }
-.cover .caps { color: var(--on-band-soft); max-width: 60ch; line-height: 1.5; }
-.cover .rule { background: var(--on-band); margin: 22px 0 28px; }
-.cover .star-line {
-  margin-bottom: 14px;
-  max-width: 46ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.1rem, 1.9vw, 1.35rem);
-  line-height: 1.4;
-  color: var(--on-band-soft);
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 360px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
 }
-.cover .star-line span { display: inline-block; margin-right: .35em; font-style: normal; }
+.cover-main { min-width: 0; }
+.cover-star { display: block; width: 100%; height: auto; fill: var(--laventeli); }
+.cover .caps { color: var(--laventeli); max-width: 60ch; line-height: 1.5; }
+.cover .rule { background: var(--laventeli); margin: 22px 0 28px; }
+.cover .star-line {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-bottom: 16px;
+  max-width: 46ch;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--hiekka);
+}
+.cover .star-line .star-mark { width: 1.2em; height: 1.2em; color: var(--laventeli); }
 .cover h1 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: var(--display-lh);
   letter-spacing: -.02em;
 }
-.cover h1 em { display: block; font-style: italic; }
+.cover h1 em { display: block; font-style: normal; color: var(--laventeli); }
 .cover .lead {
   margin-top: 26px;
-  max-width: 56ch;
+  max-width: 52ch;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.5;
-  color: var(--on-band-soft);
+  line-height: 1.55;
+  color: var(--hiekka);
 }
 .toc {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 26px;
-  margin-top: 36px;
+  margin-top: 40px;
   padding: 18px 0 0;
-  border-top: 1px solid var(--band-line);
+  border-top: 1px solid rgba(195, 180, 217, .35);
   list-style: none;
   font-size: .9375rem;
 }
-.toc a { color: var(--on-band); text-decoration: none; border-bottom: 1px solid var(--band-line); padding-bottom: 2px; }
-.toc a:hover { border-bottom-color: var(--on-band); }
+.toc a { color: var(--hoyry); text-decoration: none; border-bottom: 1px solid rgba(195, 180, 217, .45); padding-bottom: 2px; }
+.toc a:hover { border-bottom-color: var(--laventeli); }
+.cover :focus-visible { outline-color: var(--voi); }
 
 /* Osiot */
 .block .wrap {
@@ -184,12 +205,11 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
 .sec-head .caps { color: var(--ink-soft); margin-top: 8px; }
 .sec-head h2 {
   max-width: 22ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
   line-height: var(--display-lh);
-  letter-spacing: -.012em;
+  letter-spacing: -.015em;
   color: var(--brand);
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -197,36 +217,69 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
 .sec-head .lead {
   margin-top: 4px;
   max-width: 58ch;
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(1.15rem, 1.9vw, 1.375rem);
-  line-height: 1.45;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 .block p { max-width: var(--measure); }
 .big { font-size: clamp(1.1rem, 1.7vw, 1.25rem); }
 .aside {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.15rem, 1.9vw, 1.375rem);
-  line-height: 1.45;
+  max-width: 62ch;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.25rem);
+  line-height: 1.5;
   color: var(--ink-soft);
 }
-.aside--brand { color: var(--brand); font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.4; max-width: 46ch; }
-/* Public Sans kernaa välilyönnit pois ajatusviivan ympäriltä, joten viiva liimautuisi sanoihin. */
+/* Nosto: tähti ja lihava otsikkofontti, kuten design systemin sitaatissa */
+.aside--brand {
+  position: relative;
+  max-width: 44ch;
+  padding-left: 1.35em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--brand);
+}
+.aside--brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .2em;
+  width: .85em;
+  height: .85em;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+/* Public Sans kernasi välilyönnit pois ajatusviivan ympäriltä; varmistus pysyy, jos fontti vaihtuu. */
 .dash { font-kerning: none; }
 .soft { color: var(--ink-soft); }
-.callout { background: var(--bg-2); padding: 24px 28px; max-width: 78ch; }
+/* Korostuslaatikko: hiekka pinta ja tähti, ei pyöristyksiä */
+.callout {
+  position: relative;
+  max-width: 78ch;
+  padding: 24px 28px 24px 68px;
+  background: var(--bg-2);
+}
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 27px;
+  width: 22px;
+  height: 22px;
+  background: var(--brand);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
 .callout p { max-width: none; }
-.callout strong { font-weight: 600; }
 .block h3 {
   max-width: 34ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.5rem;
-  line-height: 1.2;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
   color: var(--brand);
 }
 .label { color: var(--ink-soft); }
@@ -238,29 +291,37 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
 .fact::before, .duo > div::before, .options li::before {
   content: "";
   display: block;
-  height: 2px;
+  height: 3px;
   background: var(--brand);
   transform-origin: left center;
 }
 .fact::before { margin-bottom: 20px; }
 .fact b {
   display: block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
+  font-family: var(--display);
+  font-weight: 700;
   font-size: clamp(3.2rem, 9vw, 6rem);
-  line-height: 1;
-  letter-spacing: -.025em;
+  line-height: 1.05;
+  letter-spacing: -.03em;
   color: var(--brand);
   white-space: nowrap;
 }
 .fact span { display: block; margin-top: 12px; max-width: 38ch; }
 
-/* Pisteluettelo */
+/* Tähtiluettelo */
 .dots { padding: 0; list-style: none; max-width: 78ch; }
 .dots li { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
 .dots li:last-child { border-bottom: 0; }
-.dots li::before { content: "·"; color: var(--brand); font-weight: 700; }
+.dots li::before {
+  content: "";
+  flex: none;
+  width: .8em;
+  height: .8em;
+  margin-top: .4em;
+  background: var(--brand);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
 .dots span { min-width: 0; }
 
 /* Vaiheet: järjestyksellä on merkitystä, joten numerot näkyvät */
@@ -268,38 +329,37 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
 .steps li {
   counter-increment: step;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   gap: 6px 20px;
   padding: 24px 0;
   border-top: 1px solid var(--hairline);
 }
 .steps li::before {
   content: counter(step, decimal-leading-zero);
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: 1.5rem;
-  line-height: 1.2;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   color: var(--brand);
 }
 .steps p { margin-top: 10px; max-width: none; }
-.steps--short li { padding: 16px 0; }
+.steps--short li { padding: 16px 0; align-items: baseline; }
 
 /* Rinnakkaiset vaihtoehdot */
 .options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; }
 .options li {
   min-width: 0;
   padding: 0 0 24px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 .options li::before { height: 1px; background: var(--ink); margin-bottom: 16px; }
-.options--brand li { color: var(--brand); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-.options--brand li::before { background: var(--brand); }
+.options--brand li { color: var(--brand); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.options--brand li::before { height: 3px; background: var(--brand); }
 .options--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Kaksi palstaa */
@@ -313,29 +373,42 @@ p, ul, ol, h1, h2, h3 { margin: 0; }
 .contacts b { font-weight: 600; }
 .contacts a { overflow-wrap: anywhere; }
 
-/* Väliotsikkokaistat */
+/* Väliotsikkokaistat. Sävy vaihtuu luokalla: luumu (oletus), laventeli, taivas tai mustaherukka. */
 .band {
-  background:
-    radial-gradient(100% 80% at 100% 0%, rgba(0, 0, 0, .2), transparent 60%),
-    radial-gradient(60% 60% at 0% 100%, rgba(255, 225, 180, .08), transparent 60%),
-    var(--band);
-  color: var(--on-band);
+  --band-bg: var(--luumu);
+  --band-fg: var(--hoyry);
+  --band-accent: var(--laventeli);
+  background: var(--band-bg);
+  color: var(--band-fg);
 }
-.band .wrap { padding-block: clamp(44px, 7vw, 80px); }
-.band .caps { color: var(--on-band-soft); }
-.band .rule { background: var(--on-band); margin: 20px 0 26px; }
+.band--laventeli { --band-bg: var(--laventeli); --band-fg: var(--luumu); --band-accent: var(--luumu); }
+.band--taivas { --band-bg: var(--taivas); --band-fg: var(--luumu); --band-accent: var(--luumu); }
+.band--mustaherukka { --band-bg: var(--mustaherukka); --band-fg: var(--hoyry); --band-accent: var(--laventeli); }
+.band .wrap { padding-block: clamp(48px, 7vw, 84px); }
+.band .caps { display: flex; align-items: center; gap: 12px; color: var(--band-accent); }
+.band .caps::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+.band .rule { background: var(--band-accent); margin: 20px 0 26px; }
 .band .statement {
-  max-width: 26ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.7rem, 4vw, 2.75rem);
-  line-height: 1.2;
+  max-width: 24ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
   text-wrap: balance;
 }
 .band .statement--pair { max-width: none; text-wrap: wrap; }
 .band .statement--pair span { display: inline-block; } /* kumpikin virke pysyy omana kokonaisuutenaan */
-.band .statement--long { max-width: 34ch; font-size: clamp(1.45rem, 3.1vw, 2.15rem); line-height: 1.25; }
+.band .statement--long { max-width: 32ch; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.18; }
+.band :focus-visible { outline-color: var(--voi); }
 .band + .block .wrap, .cover + .block .wrap { padding-top: clamp(44px, 6.5vw, 76px); }
 
 footer { border-top: 1px solid var(--hairline); }
@@ -353,10 +426,16 @@ footer .wrap {
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duo--3 { grid-template-columns: 1fr; }
 }
+@media (max-width: 760px) {
+  /* Kapealla näytöllä tähti siirtyy otsikon yläpuolelle pienenä, jotta se ei vie tekstiltä tilaa. */
+  .cover-grid { grid-template-columns: minmax(0, 1fr); }
+  .cover-star { order: -1; width: 88px; }
+}
 
 /* Animaatiot ovat samat kuin diaesityksessä: nousu, häivytys, viivan piirto, otsikon paljastus, kaistan
-   verho ja sana kerrallaan nouseva teksti. Ne käynnistyvät, kun kohta vierii näkyviin. Luokan .anim lisää
-   sivun lopussa oleva skripti, joten ilman skriptiä tai liikettä vähentävällä asetuksella kaikki näkyy heti. */
+   verho ja sana kerrallaan nouseva teksti. Kannen tähti pyörähtää esiin. Ne käynnistyvät, kun kohta vierii
+   näkyviin. Luokan .anim lisää sivun lopussa oleva skripti, joten ilman skriptiä tai liikettä vähentävällä
+   asetuksella kaikki näkyy heti. */
 @keyframes jr-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes jr-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes jr-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -367,7 +446,8 @@ footer .wrap {
 @keyframes jr-curtain { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes jr-up { from { transform: translateY(110%); } to { transform: none; } }
 @keyframes jr-star { from { opacity: 0; transform: rotate(-200deg) scale(.2); } to { opacity: 1; transform: none; } }
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .08em .14em; margin: 0 -.08em -.14em; }
+/* Sanan kehys leikkaa nousevan sanan. Ylä- ja alavara pitävät Ä:n pisteet ja alapidennykset näkyvissä. */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .08em .16em; margin: -.14em -.08em -.16em; }
 .w > span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .anim [data-a],
@@ -401,7 +481,8 @@ footer .wrap {
 @media (max-width: 620px) {
   .facts, .duo { grid-template-columns: 1fr; }
   .duo--plain > div:first-child::before { display: block; }
-  .callout { padding: 20px 22px; }
+  .callout { padding: 20px 22px 20px 56px; }
+  .callout::before { left: 22px; top: 23px; width: 20px; height: 20px; }
 }
 @media (max-width: 440px) {
   .options { grid-template-columns: 1fr; }
@@ -414,7 +495,7 @@ footer .wrap {
 <header>
   <div class="logos">
     <div class="wrap">
-      <img src="logot/bc.svg" width="349" height="54" alt="Business College Helsinki">
+      <img src="logot/bc-vaaka-luumu.svg" width="687" height="105" alt="Business College Helsinki">
       <nav class="switch" aria-label="Näkökulma">
         <a href="#opiskelijalle" aria-current="page">Opiskelijalle</a>
         <a href="#esittely">Ryhmän esittely</a>
@@ -428,11 +509,16 @@ footer .wrap {
 <article class="view" id="opiskelijalle">
   <div class="cover">
     <div class="wrap">
+      <div class="cover-grid">
+      <div class="cover-main">
       <p class="caps">Business College Helsinki · Tieto- ja viestintätekniikan perustutkinto</p>
       <div class="rule"></div>
-      <p class="star-line"><span aria-hidden="true">✦</span>Esittely sinulle, joka mietit, olisiko Joustava sinulle oikea paikka</p>
+      <p class="star-line"><span class="star-mark" aria-hidden="true"></span>Esittely sinulle, joka mietit, olisiko Joustava sinulle oikea paikka</p>
       <h1>Joustava <em>opiskeluryhmä</em></h1>
       <p class="lead">Sama tutkinto kuin muillakin<span class="dash"> – </span>opiskelu vain rakennetaan sinun tilanteeseesi sopivaksi.</p>
+      </div>
+      <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
+      </div>
       <nav aria-label="Sivun sisältö">
         <ul class="toc">
           <li><a href="#o-lyhyesti">Joustava lyhyesti</a></li>
@@ -498,7 +584,7 @@ footer .wrap {
     </div>
   </section>
 
-  <section class="band" aria-labelledby="o-kaista-periaate">
+  <section class="band band--laventeli" aria-labelledby="o-kaista-periaate">
     <div class="wrap">
       <p class="caps" id="o-kaista-periaate">Periaate</p>
       <div class="rule"></div>
@@ -869,11 +955,16 @@ footer .wrap {
 <article class="view" id="esittely">
   <div class="cover">
     <div class="wrap">
+      <div class="cover-grid">
+      <div class="cover-main">
       <p class="caps">Business College Helsinki · Tieto- ja viestintätekniikan perustutkinto</p>
       <div class="rule"></div>
-      <p class="star-line"><span aria-hidden="true">✦</span>Ryhmän esittely</p>
+      <p class="star-line"><span class="star-mark" aria-hidden="true"></span>Ryhmän esittely</p>
       <h1>Joustava <em>opiskeluryhmä</em></h1>
       <p class="lead">Sama tutkinto ja sama osaaminen kuin muissakin ryhmissä. Joustavuus näkyy tahdissa, työskentelytavoissa ja ohjauksessa.</p>
+      </div>
+      <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
+      </div>
       <nav aria-label="Sivun sisältö">
         <ul class="toc">
           <li><a href="#mika">Mikä Joustava on</a></li>
@@ -932,7 +1023,7 @@ footer .wrap {
     </div>
   </section>
 
-  <section class="band" aria-labelledby="kaista-polku">
+  <section class="band band--laventeli" aria-labelledby="kaista-polku">
     <div class="wrap">
       <p class="caps" id="kaista-polku">Henkilökohtainen opintopolku ja selkeä arki</p>
       <div class="rule"></div>
@@ -1066,7 +1157,7 @@ footer .wrap {
     </div>
   </section>
 
-  <section class="band" aria-labelledby="kaista-jarjestelyt">
+  <section class="band band--taivas" aria-labelledby="kaista-jarjestelyt">
     <div class="wrap">
       <p class="caps" id="kaista-jarjestelyt">Joustavat opiskelujärjestelyt</p>
       <div class="rule"></div>
@@ -1258,6 +1349,7 @@ footer .wrap {
       anim(cover.querySelector('.rule'), 'draw', .3);
       anim(cover.querySelector('.star-line'), 'fade', .5);
       anim(cover.querySelector('.star-line span'), 'star', .5);
+      anim(cover.querySelector('.cover-star'), 'star', .25);
       anim(cover.querySelector('h1'), 'rise', .35);
       anim(cover.querySelector('h1 em'), 'rise', .7);
       anim(cover.querySelector('.lead'), 'rise', 1.1);
