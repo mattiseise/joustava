@@ -37,13 +37,19 @@ ERIKOISAVAIMET = (HUOMAUTUS, NIMI)
 # arabialle ja venäjälle ei maan lippua).
 _LIPPU = '<svg class="flag" viewBox="%s" width="%s" height="%s" aria-hidden="true" focusable="false">%s</svg>'
 TUNNUS = {
-    'fi': _LIPPU % ('0 0 18 11', 23, 14, '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
-    'en': _LIPPU % ('0 0 60 30', 28, 14, '<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>'),
-    'sv': _LIPPU % ('0 0 16 10', 22, 14, '<rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/>'),
-    'es': _LIPPU % ('0 0 3 2', 21, 14, '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'),
-    'et': _LIPPU % ('0 0 33 21', 22, 14, '<rect width="33" height="21" fill="#fff"/><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000"/>'),
+    'fi': _LIPPU % ('0 0 18 11', 26, 16, '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
+    # Iso-Britannia 3:2 (pieninä lippuina tavallinen; virallinen 2:1 näyttää valikossa litistetyltä).
+    # Punaiset vinoraidat ovat porrastetut kuten oikeassa lipussa (leikkauspolku jl-t).
+    'en': '<svg class="flag" viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+          '<clipPath id="jl-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>'
+          '<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>'
+          '<path d="M0 0l60 30M60 0L0 30" clip-path="url(#jl-t)" stroke="#C8102E" stroke-width="4"/>'
+          '<path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+    'sv': _LIPPU % ('0 0 16 10', 26, 16, '<rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/>'),
+    'es': _LIPPU % ('0 0 3 2', 24, 16, '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'),
+    'et': _LIPPU % ('0 0 33 21', 25, 16, '<rect width="33" height="21" fill="#fff"/><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000"/>'),
     'ar': '<span class="flag flag--txt" aria-hidden="true">ع</span>',
-    'uk': _LIPPU % ('0 0 3 2', 21, 14, '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
+    'uk': _LIPPU % ('0 0 3 2', 24, 16, '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
     'ru': '<span class="flag flag--txt" aria-hidden="true">Я</span>',
 }
 LISAPAA = {
