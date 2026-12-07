@@ -30,6 +30,22 @@ KIELET = [
     ('ru', 'Русский', 'ltr'),
 ]
 HUOMAUTUS = '__huomautus__'  # vain käännetyille sivuille tuleva alatunnisteen huomautus
+NIMI = '__nimi__'  # vain käännetyille sivuille: kansiin lyhyt selitys nimestä Joustava (= joustava, flexible)
+ERIKOISAVAIMET = (HUOMAUTUS, NIMI)
+
+# Valikon tunnukset: lippu, tai kielen kirjain silloin, kun kieltä puhutaan monessa maassa (Matin päätös 7.12.2026:
+# arabialle ja venäjälle ei maan lippua).
+_LIPPU = '<svg class="flag" viewBox="%s" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">%s</svg>'
+TUNNUS = {
+    'fi': _LIPPU % ('0 0 18 11', '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
+    'en': _LIPPU % ('0 0 60 30', '<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>'),
+    'sv': _LIPPU % ('0 0 16 10', '<rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/>'),
+    'es': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'),
+    'et': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#0072CE"/><rect y=".667" width="3" height=".667" fill="#000"/>'),
+    'ar': '<span class="flag flag--txt" aria-hidden="true">ع</span>',
+    'uk': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
+    'ru': '<span class="flag flag--txt" aria-hidden="true">Я</span>',
+}
 LISAPAA = {
     # Arabialle oma fontti ja väljempi riviväli, koska brändifonteissa ei ole arabian merkkejä.
     'ar': '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400..800&display=swap">\n'
@@ -92,15 +108,15 @@ def lue_lahde():
 def valikko(kieli, etuliite):
     rivit = ['      <!--kielet-->',
              '      <details class="lang">',
-             '        <summary aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>%s</span></summary>'
-             % ('Kieli / Language: ' + dict((k, n) for k, n, _ in KIELET)[kieli], dict((k, n) for k, n, _ in KIELET)[kieli]),
+             '        <summary aria-label="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>%s<span>%s</span></summary>'
+             % ('Kieli / Language: ' + dict((k, n) for k, n, _ in KIELET)[kieli], TUNNUS[kieli], dict((k, n) for k, n, _ in KIELET)[kieli]),
              '        <ul>']
     for koodi, nimi, suunta in KIELET:
         href = etuliite + ('' if koodi == 'fi' else koodi + '/')
         href = href or './'
         nyt = ' aria-current="page"' if koodi == kieli else ''
-        rivit.append('          <li><a href="%s" hreflang="%s" lang="%s" dir="%s"%s>%s</a></li>'
-                     % (href, koodi, koodi, suunta, nyt, nimi))
+        rivit.append('          <li><a href="%s" hreflang="%s" lang="%s"%s>%s<span dir="%s">%s</span></a></li>'
+                     % (href, koodi, koodi, nyt, TUNNUS[koodi], suunta, nimi))
     rivit += ['        </ul>', '      </details>', '      <!--/kielet-->']
     return '\n'.join(rivit)
 
@@ -120,7 +136,7 @@ def poimi():
     for koodi, _, _ in KIELET[1:]:
         p = os.path.join(KANSIO, koodi + '.json')
         vanha = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
-        uusi = {HUOMAUTUS: vanha.get(HUOMAUTUS, '')}
+        uusi = {k: vanha.get(k, '') for k in ERIKOISAVAIMET}
         for k in avaimet:
             uusi[k] = vanha.get(k, '')
         poistuneet = [k for k in vanha if k not in uusi]
@@ -162,6 +178,10 @@ def rakenna():
         if sanasto.get(HUOMAUTUS):
             sivu = sivu.replace('    <img class="ai-modified-badge"',
                                 '    <p class="note">%s</p>\n    <img class="ai-modified-badge"' % sanasto[HUOMAUTUS], 1)
+        if sanasto.get(NIMI):
+            # Kummankin näkymän kanteen, johdannon perään
+            sivu = sivu.replace('      </div>\n      <svg class="cover-star"',
+                                '      <p class="name-note">%s</p>\n      </div>\n      <svg class="cover-star"' % sanasto[NIMI])
         os.makedirs(os.path.join(JUURI, koodi), exist_ok=True)
         open(os.path.join(JUURI, koodi, 'index.html'), 'w', encoding='utf-8', newline='').write(sivu)
         print('%s: rakennettu, kääntämättä %d' % (koodi, len(puuttuu)))

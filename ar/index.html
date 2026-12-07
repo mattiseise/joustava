@@ -456,9 +456,32 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
   background: var(--logo-plate);
   border: 2px solid var(--plate-brand);
 }
-.lang a { display: block; padding: 8px 16px; color: var(--plate-brand); text-decoration: none; font-size: .9375rem; }
+.lang a { display: flex; align-items: center; gap: 10px; padding: 8px 16px; color: var(--plate-brand); text-decoration: none; font-size: .9375rem; }
 .lang a:hover { background: var(--plate-hover); }
 .lang a[aria-current] { font-weight: 700; }
+/* Lippu tai kielen kirjain (arabia ja venäjä, joita puhutaan monessa maassa) */
+.flag { display: block; flex: none; width: 21px; height: 14px; box-shadow: 0 0 0 1px rgba(63, 20, 36, .25); }
+.flag--txt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plate-brand);
+  color: var(--logo-plate);
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0;
+}
+/* Käännetyillä sivuilla kannessa: mitä nimi Joustava tarkoittaa */
+.cover .name-note {
+  margin-top: 18px;
+  max-width: 56ch;
+  padding-left: 14px;
+  border-left: 3px solid var(--laventeli);
+  font-size: .9375rem;
+  line-height: 1.55;
+  color: var(--hiekka);
+}
+.cover .name-note i { font-style: normal; font-weight: 700; color: var(--hoyry); }
+[dir="rtl"] .cover .name-note { padding-left: 0; padding-right: 14px; border-left: 0; border-right: 3px solid var(--laventeli); }
 
 /* Oikealta vasemmalle kirjoitettava kieli (arabia): peilataan vasemmalle sidotut koristeet. */
 [dir="rtl"] .lang ul { right: auto; left: 0; }
@@ -564,16 +587,16 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
       </nav>
       <!--kielet-->
       <details class="lang">
-        <summary aria-label="Kieli / Language: العربية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>العربية</span></summary>
+        <summary aria-label="Kieli / Language: العربية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="flag flag--txt" aria-hidden="true">ع</span><span>العربية</span></summary>
         <ul>
-          <li><a href="../" hreflang="fi" lang="fi" dir="ltr">Suomi</a></li>
-          <li><a href="../en/" hreflang="en" lang="en" dir="ltr">English</a></li>
-          <li><a href="../sv/" hreflang="sv" lang="sv" dir="ltr">Svenska</a></li>
-          <li><a href="../es/" hreflang="es" lang="es" dir="ltr">Español</a></li>
-          <li><a href="../et/" hreflang="et" lang="et" dir="ltr">Eesti</a></li>
-          <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" aria-current="page">العربية</a></li>
-          <li><a href="../uk/" hreflang="uk" lang="uk" dir="ltr">Українська</a></li>
-          <li><a href="../ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li>
+          <li><a href="../" hreflang="fi" lang="fi"><svg class="flag" viewBox="0 0 18 11" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/></svg><span dir="ltr">Suomi</span></a></li>
+          <li><a href="../en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span dir="ltr">English</span></a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv"><svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/></svg><span dir="ltr">Svenska</span></a></li>
+          <li><a href="../es/" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span dir="ltr">Español</span></a></li>
+          <li><a href="../et/" hreflang="et" lang="et"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#0072CE"/><rect y=".667" width="3" height=".667" fill="#000"/></svg><span dir="ltr">Eesti</span></a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar" aria-current="page"><span class="flag flag--txt" aria-hidden="true">ع</span><span dir="rtl">العربية</span></a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/></svg><span dir="ltr">Українська</span></a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru"><span class="flag flag--txt" aria-hidden="true">Я</span><span dir="ltr">Русский</span></a></li>
         </ul>
       </details>
       <!--/kielet-->
@@ -594,6 +617,7 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
       <p class="star-line"><span class="star-mark" aria-hidden="true"></span>تعريف لك إن كنت تفكر هل Joustava هي المكان المناسب لك</p>
       <h1>Joustava <em>مجموعة دراسية</em></h1>
       <p class="lead">المؤهل نفسه الذي يدرسه الآخرون<span class="dash"> – </span>لكن الدراسة تُبنى بما يناسب وضعك.</p>
+      <p class="name-note">كلمة <i lang="fi">Joustava</i> تعني بالفنلندية «مَرِن». والاسم يعبّر عمّا نفعله: نحن مرنون في جميع مراحل الدراسة<span class="dash"> – </span>والشيء الوحيد الذي لا نتساهل فيه هو الكفاءة التي يتطلبها المؤهل.</p>
       </div>
       <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
       </div>
@@ -1040,6 +1064,7 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
       <p class="star-line"><span class="star-mark" aria-hidden="true"></span>تعريف بالمجموعة</p>
       <h1>Joustava <em>مجموعة دراسية</em></h1>
       <p class="lead">المؤهل نفسه والكفاءة نفسها كما في المجموعات الأخرى. تظهر المرونة في إيقاع الدراسة وطرق العمل والإرشاد.</p>
+      <p class="name-note">كلمة <i lang="fi">Joustava</i> تعني بالفنلندية «مَرِن». والاسم يعبّر عمّا نفعله: نحن مرنون في جميع مراحل الدراسة<span class="dash"> – </span>والشيء الوحيد الذي لا نتساهل فيه هو الكفاءة التي يتطلبها المؤهل.</p>
       </div>
       <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
       </div>
@@ -1447,6 +1472,7 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
       anim(cover.querySelector('h1'), 'rise', .35);
       anim(cover.querySelector('h1 em'), 'rise', .7);
       anim(cover.querySelector('.lead'), 'rise', 1.1);
+      anim(cover.querySelector('.name-note'), 'rise', 1.3);
       anim(cover.querySelector('nav'), 'fade', 1.5);
       groups.push(cover);
     });

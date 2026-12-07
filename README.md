@@ -31,6 +31,8 @@ Kun muutat suomenkielistä tekstiä:
 2. Käännä tyhjät kohdat (HTML-merkinnät säilytetään sellaisinaan).
 3. `python3 kielet.py rakenna` rakentaa kieliversiot ja kertoo, mitkä tekstit ovat vielä kääntämättä. Kääntämätön teksti näkyy kieliversiossa suomeksi.
 
+Kielivalikossa on lippu, paitsi arabialla ja venäjällä kielen kirjain (ع, Я), koska niitä puhutaan monessa maassa. Käännetyn sivun kannessa kerrotaan, että joustava tarkoittaa suomeksi "flexible" (käännöstiedostojen avain `__nimi__`).
+
 Jos muutat vain rakennetta, tyylejä tai skriptejä, riittää `python3 kielet.py rakenna`. Käännökset on tehty tekoälyllä, ja käännetyn sivun alatunniste kertoo, että suomenkielinen sivu on ratkaiseva.
 
 ## Muut tiedostot
