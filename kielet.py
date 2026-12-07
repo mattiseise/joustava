@@ -33,8 +33,8 @@ HUOMAUTUS = '__huomautus__'  # vain käännetyille sivuille tuleva alatunnisteen
 NIMI = '__nimi__'  # vain käännetyille sivuille: kansiin lyhyt selitys nimestä Joustava (= joustava, flexible)
 ERIKOISAVAIMET = (HUOMAUTUS, NIMI)
 
-# Valikon tunnukset: lippu, tai kielen kirjain silloin, kun kieltä puhutaan monessa maassa (Matin päätös 7.12.2026:
-# arabialle ja venäjälle ei maan lippua).
+# Valikon tunnukset: lippu, mutta arabialle kielen kirjain, koska sitä puhutaan monessa maassa (Matin päätökset
+# 7.12.2026: arabialle ei maan lippua, venäjälle Venäjän lippu).
 _LIPPU = '<svg class="flag" viewBox="%s" width="%s" height="%s" aria-hidden="true" focusable="false">%s</svg>'
 TUNNUS = {
     'fi': _LIPPU % ('0 0 18 11', 26, 16, '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
@@ -50,7 +50,7 @@ TUNNUS = {
     'et': _LIPPU % ('0 0 33 21', 25, 16, '<rect width="33" height="21" fill="#fff"/><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000"/>'),
     'ar': '<span class="flag flag--txt" aria-hidden="true">ع</span>',
     'uk': _LIPPU % ('0 0 3 2', 24, 16, '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
-    'ru': '<span class="flag flag--txt" aria-hidden="true">Я</span>',
+    'ru': _LIPPU % ('0 0 3 2', 24, 16, '<rect width="3" height="2" fill="#D52B1E"/><rect width="3" height="1.333" fill="#0039A6"/><rect width="3" height=".667" fill="#fff"/>'),
 }
 LISAPAA = {
     # Arabialle oma fontti ja väljempi riviväli, koska brändifonteissa ei ole arabian merkkejä.
