@@ -38,7 +38,7 @@ Jos muutat vain rakennetta, tyylejä tai skriptejä, riittää `python3 kielet.p
 - `logot/bc-vaaka-luumu.svg` on Business Collegen logo brand bookista (versio 2.1). `logot/bc.svg` on vanha, bc.fi-sivuston logo.
 - Ilme noudattaa Business Collegen brand bookia 2.1: värit, fontit (Bricolage Grotesque ja Gotham, verkossa Montserrat) ja tähtielementti tulevat BC Design Systemistä.
 - `assets/ai-modified-badge.svg` on EU:n tekoälymerkintä (AI modified) alatunnisteessa.
-- `artifaktiksi.py` tekee sivusta Claude-artifaktin lähteen: `python artifaktiksi.py index.html sivu.html`. Tiedostoa `sivu.html` ei versioida.
+- `artifaktiksi.py` tekee sivusta ja sen kieliversioista Claude-artifaktin tiedostot kansioon `artifakti/`: `python3 kielet.py rakenna && python3 artifaktiksi.py`. Kansiota ei versioida.
 
 ## Lähteet
 

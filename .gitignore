@@ -1,2 +1,3 @@
-# Artifaktin lähde tehdään index.html:stä (artifaktiksi.py), joten sitä ei versioida.
+# Artifaktin tiedostot tehdään index.html:stä ja kieliversioista (artifaktiksi.py), joten niitä ei versioida.
 sivu.html
+artifakti/
