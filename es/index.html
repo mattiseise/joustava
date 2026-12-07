@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Joustava es un grupo de estudio de la Titulación Profesional en Tecnologías de la Información y la Comunicación de Business College Helsinki. La misma titulación y las mismas competencias, a tu propio ritmo y por tu propio camino.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joustava, grupo de estudio">
+<meta property="og:description" content="La misma titulación y las mismas competencias que en los demás grupos. La flexibilidad está en el ritmo, en las formas de trabajar y en la orientación.">
+<title>Joustava, grupo de estudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Montserrat:wght@400..700&display=swap">
+<style>
+/* Ilme: Business Collegen brand book 2.1 (BC Design System). Luumu kansi ja kaistat, höyry pohjana,
+   Bricolage Grotesque -otsikot ja Gotham (verkossa Montserrat) leipätekstinä. Tähti on luettelomerkki,
+   korostuslaatikon ja noston merkki sekä kannen pääelementti. Ei liukuvärejä, ei varjoja, ei pyöristyksiä
+   paitsi pilleripainikkeissa. Jokainen osio alkaa lyhyellä viivalla, versaaliotsakkeella ja otsikolla. */
+:root {
+  --luumu: #3F1424;
+  --laventeli: #C3B4D9;
+  --taivas: #AAC1D7;
+  --voi: #FFF8BB;
+  --mustaherukka: #2D1F21;
+  --hiekka: #EAE3DA;
+  --hoyry: #F4F5F2;
+  --musta: #000000;
+
+  --bg: var(--hoyry);
+  --bg-2: var(--hiekka);
+  --ink: var(--musta);
+  --ink-soft: var(--mustaherukka);
+  --brand: var(--luumu);
+  --hairline: rgba(63, 20, 36, .2);
+  --focus: var(--luumu);
+  --logo-plate: var(--hoyry);
+  --plate-brand: var(--luumu);
+  --plate-hover: rgba(63, 20, 36, .08);
+
+  --display: "Bricolage Grotesque", Montserrat, "Arial Black", system-ui, sans-serif; /* Montserrat täydentää kyrilliset merkit */
+  --sans: Gotham, "Gotham SSm", Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --display-lh: 1.1; /* Ä- ja Ö-pisteet eivät saa osua ylempään riviin */
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z'/%3E%3C/svg%3E");
+  --col: 1120px;
+  --measure: 68ch;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--mustaherukka);
+    --bg-2: var(--luumu);
+    --ink: var(--hoyry);
+    --ink-soft: var(--hiekka);
+    --brand: var(--laventeli);
+    --hairline: rgba(244, 245, 242, .2);
+    --focus: var(--voi);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: var(--mustaherukka);
+  --bg-2: var(--luumu);
+  --ink: var(--hoyry);
+  --ink-soft: var(--hiekka);
+  --brand: var(--laventeli);
+  --hairline: rgba(244, 245, 242, .2);
+  --focus: var(--voi);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: calc(var(--col) + var(--gutter-l) + var(--gutter-r));
+  margin: 0 auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+a { color: var(--brand); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+p, ul, ol, h1, h2, h3 { margin: 0; }
+strong, b { font-weight: 700; }
+
+.caps {
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.rule { width: 96px; height: 3px; background: var(--brand); }
+/* Tähti piirretään maskilla, joten se saa värinsä taustaväristä. */
+.star-mark {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+
+/* Logo. Pohja pysyy vaaleana myös tummassa teemassa, koska logo on luumu. */
+.logos { background: var(--logo-plate); border-bottom: 1px solid rgba(63, 20, 36, .12); }
+.logos .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 16px;
+}
+.logos img { display: block; width: auto; max-width: 100%; height: clamp(22px, 3.2vw, 30px); }
+.logos :focus-visible { outline-color: var(--plate-brand); }
+
+/* Näkökulman vaihto pilleripainikkeina: sama ryhmä opiskelijalle kerrottuna ja ryhmän yleisesittelynä */
+[hidden] { display: none !important; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch a {
+  padding: 9px 18px;
+  border: 2px solid var(--plate-brand);
+  border-radius: 999px;
+  color: var(--plate-brand);
+  font: 600 .75rem/1.2 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.switch a:hover { background: var(--plate-hover); }
+.switch a[aria-current="page"] { background: var(--plate-brand); color: var(--logo-plate); }
+
+/* Kansi: luumu pinta, laventeli tähti oikealla */
+.cover { background: var(--luumu); color: var(--hoyry); overflow: hidden; }
+.cover .wrap { padding-block: clamp(40px, 7vw, 84px) clamp(32px, 5vw, 56px); }
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 360px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.cover-main { min-width: 0; }
+.cover-star { display: block; width: 100%; height: auto; fill: var(--laventeli); }
+.cover .caps { color: var(--laventeli); max-width: 60ch; line-height: 1.5; }
+.cover .rule { background: var(--laventeli); margin: 22px 0 28px; }
+.cover .star-line {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-bottom: 16px;
+  max-width: 46ch;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--hiekka);
+}
+.cover .star-line .star-mark { width: 1.2em; height: 1.2em; color: var(--laventeli); }
+.cover h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: var(--display-lh);
+  letter-spacing: -.02em;
+}
+.cover h1 em { display: block; font-style: normal; color: var(--laventeli); }
+.cover .lead {
+  margin-top: 26px;
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--hiekka);
+}
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 40px;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(195, 180, 217, .35);
+  list-style: none;
+  font-size: .9375rem;
+}
+.toc a { color: var(--hoyry); text-decoration: none; border-bottom: 1px solid rgba(195, 180, 217, .45); padding-bottom: 2px; }
+.toc a:hover { border-bottom-color: var(--laventeli); }
+.cover :focus-visible { outline-color: var(--voi); }
+
+/* Osiot */
+.block .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: clamp(44px, 6.5vw, 76px);
+}
+.block + .block .wrap { padding-top: 0; }
+.sec-head { display: flex; flex-direction: column; gap: 14px; }
+.sec-head .caps { color: var(--ink-soft); margin-top: 8px; }
+.sec-head h2 {
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: var(--display-lh);
+  letter-spacing: -.015em;
+  color: var(--brand);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sec-head .lead {
+  margin-top: 4px;
+  max-width: 58ch;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.block p { max-width: var(--measure); }
+.big { font-size: clamp(1.1rem, 1.7vw, 1.25rem); }
+.aside {
+  max-width: 62ch;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+/* Nosto: tähti ja lihava otsikkofontti, kuten design systemin sitaatissa */
+.aside--brand {
+  position: relative;
+  max-width: 44ch;
+  padding-left: 1.35em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--brand);
+}
+.aside--brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .2em;
+  width: .85em;
+  height: .85em;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+/* Public Sans kernasi välilyönnit pois ajatusviivan ympäriltä; varmistus pysyy, jos fontti vaihtuu. */
+.dash { font-kerning: none; }
+.soft { color: var(--ink-soft); }
+/* Korostuslaatikko: hiekka pinta ja tähti, ei pyöristyksiä */
+.callout {
+  position: relative;
+  max-width: 78ch;
+  padding: 24px 28px 24px 68px;
+  background: var(--bg-2);
+}
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 27px;
+  width: 22px;
+  height: 22px;
+  background: var(--brand);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+.callout p { max-width: none; }
+.block h3 {
+  max-width: 34ch;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--brand);
+}
+.label { color: var(--ink-soft); }
+
+/* Luvut */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 5vw, 72px); }
+.fact { min-width: 0; }
+/* Viivat ovat pseudoelementtejä, jotta ne voi piirtää vasemmalta oikealle kuten dioissa. */
+.fact::before, .duo > div::before, .options li::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--brand);
+  transform-origin: left center;
+}
+.fact::before { margin-bottom: 20px; }
+.fact b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.fact span { display: block; margin-top: 12px; max-width: 38ch; }
+
+/* Tähtiluettelo */
+.dots { padding: 0; list-style: none; max-width: 78ch; }
+.dots li { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+.dots li:last-child { border-bottom: 0; }
+.dots li::before {
+  content: "";
+  flex: none;
+  width: .8em;
+  height: .8em;
+  margin-top: .4em;
+  background: var(--brand);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+.dots span { min-width: 0; }
+
+/* Vaiheet: järjestyksellä on merkitystä, joten numerot näkyvät */
+.steps { padding: 0; list-style: none; counter-reset: step; max-width: 82ch; border-bottom: 1px solid var(--hairline); }
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--hairline);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+.steps p { margin-top: 10px; max-width: none; }
+.steps--short li { padding: 16px 0; align-items: baseline; }
+
+/* Rinnakkaiset vaihtoehdot */
+.options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; }
+.options li {
+  min-width: 0;
+  padding: 0 0 24px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.options li::before { height: 1px; background: var(--ink); margin-bottom: 16px; }
+.options--brand li { color: var(--brand); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.options--brand li::before { height: 3px; background: var(--brand); }
+.options--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Kaksi palstaa */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(28px, 5vw, 72px); }
+.duo > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.duo > div::before { margin-bottom: 10px; }
+.duo .dots { margin-top: -4px; }
+.duo--plain > div:first-child::before { display: none; }
+.duo--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contacts { display: flex; flex-direction: column; gap: 10px; padding: 0; list-style: none; }
+.contacts b { font-weight: 600; }
+.contacts a { overflow-wrap: anywhere; }
+
+/* Väliotsikkokaistat. Sävy vaihtuu luokalla: luumu (oletus), laventeli, taivas tai mustaherukka. */
+.band {
+  --band-bg: var(--luumu);
+  --band-fg: var(--hoyry);
+  --band-accent: var(--laventeli);
+  background: var(--band-bg);
+  color: var(--band-fg);
+}
+.band--laventeli { --band-bg: var(--laventeli); --band-fg: var(--luumu); --band-accent: var(--luumu); }
+.band--taivas { --band-bg: var(--taivas); --band-fg: var(--luumu); --band-accent: var(--luumu); }
+.band--mustaherukka { --band-bg: var(--mustaherukka); --band-fg: var(--hoyry); --band-accent: var(--laventeli); }
+.band .wrap { padding-block: clamp(48px, 7vw, 84px); }
+.band .caps { display: flex; align-items: center; gap: 12px; color: var(--band-accent); }
+.band .caps::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+.band .rule { background: var(--band-accent); margin: 20px 0 26px; }
+.band .statement {
+  max-width: 24ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.band .statement--pair { max-width: none; text-wrap: wrap; }
+.band .statement--pair span { display: inline-block; } /* kumpikin virke pysyy omana kokonaisuutenaan */
+.band .statement--long { max-width: 32ch; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.18; }
+.band :focus-visible { outline-color: var(--voi); }
+.band + .block .wrap, .cover + .block .wrap { padding-top: clamp(44px, 6.5vw, 76px); }
+
+footer { border-top: 1px solid var(--hairline); }
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 28px 36px;
+  font-size: .9375rem;
+  color: var(--ink-soft);
+}
+footer .note { flex-basis: 100%; font-size: .875rem; }
+/* EU:n tekoälymerkintä: sisältöä on muokattu tekoälyllä */
+.ai-modified-badge { display: block; height: 22px; width: auto; }
+
+/* Kielivalikko logokaistan oikeassa reunassa. Valikko on details-elementti, joten se toimii ilman skriptiä. */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.lang { position: relative; }
+.lang summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--plate-brand);
+  font: 600 .875rem/1.2 var(--sans);
+  cursor: pointer;
+  list-style: none;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { border-color: var(--plate-brand); }
+.lang summary svg { width: 18px; height: 18px; flex: none; }
+.lang ul {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 11rem;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--logo-plate);
+  border: 2px solid var(--plate-brand);
+}
+.lang a { display: block; padding: 8px 16px; color: var(--plate-brand); text-decoration: none; font-size: .9375rem; }
+.lang a:hover { background: var(--plate-hover); }
+.lang a[aria-current] { font-weight: 700; }
+
+/* Oikealta vasemmalle kirjoitettava kieli (arabia): peilataan vasemmalle sidotut koristeet. */
+[dir="rtl"] .lang ul { right: auto; left: 0; }
+[dir="rtl"] .aside--brand { padding-left: 0; padding-right: 1.35em; }
+[dir="rtl"] .aside--brand::before { left: auto; right: 0; }
+[dir="rtl"] .callout { padding: 24px 68px 24px 28px; }
+[dir="rtl"] .callout::before { left: auto; right: 28px; }
+[dir="rtl"] :is(.fact, .duo > div, .options li)::before { transform-origin: right center; }
+/* Arabian kirjaimet liittyvät toisiinsa, joten harvennus rikkoisi sanat. */
+[lang="ar"] * { letter-spacing: 0 !important; }
+
+@media (max-width: 860px) {
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo--3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* Kapealla näytöllä tähti siirtyy otsikon yläpuolelle pienenä, jotta se ei vie tekstiltä tilaa. */
+  .cover-grid { grid-template-columns: minmax(0, 1fr); }
+  .cover-star { order: -1; width: 88px; }
+}
+
+/* Animaatiot ovat samat kuin diaesityksessä: nousu, häivytys, viivan piirto, otsikon paljastus, kaistan
+   verho ja sana kerrallaan nouseva teksti. Kannen tähti pyörähtää esiin. Ne käynnistyvät, kun kohta vierii
+   näkyviin. Luokan .anim lisää sivun lopussa oleva skripti, joten ilman skriptiä tai liikettä vähentävällä
+   asetuksella kaikki näkyy heti. */
+@keyframes jr-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes jr-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jr-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes jr-head {
+  from { opacity: .15; transform: translateX(-16px); clip-path: inset(-30px 100% -30px -30px); }
+  to { opacity: 1; transform: none; clip-path: inset(-30px -30px -30px -30px); }
+}
+@keyframes jr-curtain { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jr-up { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes jr-head-rtl {
+  from { opacity: .15; transform: translateX(16px); clip-path: inset(-30px -30px -30px 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(-30px -30px -30px -30px); }
+}
+@keyframes jr-curtain-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jr-star { from { opacity: 0; transform: rotate(-200deg) scale(.2); } to { opacity: 1; transform: none; } }
+/* Sanan kehys leikkaa nousevan sanan. Ylä- ja alavara pitävät Ä:n pisteet ja alapidennykset näkyvissä. */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .08em .16em; margin: -.14em -.08em -.16em; }
+.w > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-a],
+  .anim :is(.fact, .duo > div, .options li)::before {
+    animation-duration: 1s;
+    animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+    animation-fill-mode: both;
+    animation-delay: var(--d, 0s);
+    animation-play-state: paused;
+  }
+  .anim [data-a="rise"] { animation-name: jr-rise; }
+  .anim [data-a="fade"] { animation-name: jr-fade; animation-duration: 1.2s; animation-timing-function: ease; }
+  .anim [data-a="draw"],
+  .anim :is(.fact, .duo > div, .options li)::before {
+    animation-name: jr-draw;
+    animation-duration: 1.1s;
+    animation-timing-function: cubic-bezier(.77, 0, .18, 1);
+    transform-origin: left center;
+  }
+  .anim [data-a="head"] { animation-name: jr-head; animation-duration: 1.2s; animation-timing-function: cubic-bezier(.77, 0, .18, 1); }
+  .anim [data-a="curtain"] { animation-name: jr-curtain; animation-duration: 1.1s; animation-timing-function: cubic-bezier(.77, 0, .18, 1); }
+  .anim [data-a="up"] { animation-name: jr-up; }
+  .anim [data-a="star"] { animation-name: jr-star; animation-duration: 1.4s; }
+  [dir="rtl"].anim [data-a="draw"],
+  [dir="rtl"].anim :is(.fact, .duo > div, .options li)::before { transform-origin: right center; }
+  [dir="rtl"].anim [data-a="head"] { animation-name: jr-head-rtl; }
+  [dir="rtl"].anim [data-a="curtain"] { animation-name: jr-curtain-rtl; }
+  .anim .in[data-a],
+  .anim .in [data-a],
+  .anim .in :is(.fact, .duo > div, .options li)::before { animation-play-state: running; }
+}
+@media print {
+  .anim [data-a], .anim :is(.fact, .duo > div, .options li)::before { animation: none; }
+}
+@media (max-width: 620px) {
+  .facts, .duo { grid-template-columns: 1fr; }
+  .duo--plain > div:first-child::before { display: block; }
+  .callout { padding: 20px 22px 20px 56px; }
+  .callout::before { left: 22px; top: 23px; width: 20px; height: 20px; }
+  [dir="rtl"] .callout { padding: 20px 56px 20px 22px; }
+  [dir="rtl"] .callout::before { left: auto; right: 22px; }
+}
+@media (max-width: 440px) {
+  .options { grid-template-columns: 1fr; }
+  .options li { padding-bottom: 16px; }
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="logos">
+    <div class="wrap">
+      <img src="../logot/bc-vaaka-luumu.svg" width="687" height="105" alt="Business College Helsinki">
+      <div class="tools">
+      <nav class="switch" aria-label="Perspectiva">
+        <a href="#opiskelijalle" aria-current="page">Para estudiantes</a>
+        <a href="#esittely">Presentación del grupo</a>
+      </nav>
+      <!--kielet-->
+      <details class="lang">
+        <summary aria-label="Kieli / Language: Español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Español</span></summary>
+        <ul>
+          <li><a href="../" hreflang="fi" lang="fi" dir="ltr">Suomi</a></li>
+          <li><a href="../en/" hreflang="en" lang="en" dir="ltr">English</a></li>
+          <li><a href="../sv/" hreflang="sv" lang="sv" dir="ltr">Svenska</a></li>
+          <li><a href="../es/" hreflang="es" lang="es" dir="ltr" aria-current="page">Español</a></li>
+          <li><a href="../et/" hreflang="et" lang="et" dir="ltr">Eesti</a></li>
+          <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li>
+          <li><a href="../uk/" hreflang="uk" lang="uk" dir="ltr">Українська</a></li>
+          <li><a href="../ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li>
+        </ul>
+      </details>
+      <!--/kielet-->
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<article class="view" id="opiskelijalle">
+  <div class="cover">
+    <div class="wrap">
+      <div class="cover-grid">
+      <div class="cover-main">
+      <p class="caps">Business College Helsinki · Titulación Profesional en Tecnologías de la Información y la Comunicación</p>
+      <div class="rule"></div>
+      <p class="star-line"><span class="star-mark" aria-hidden="true"></span>Una presentación para ti, si te preguntas si Joustava es el lugar adecuado para ti</p>
+      <h1>Joustava <em>grupo de estudio</em></h1>
+      <p class="lead">La misma titulación que los demás<span class="dash"> – </span>solo que los estudios se organizan para que se adapten a tu situación.</p>
+      </div>
+      <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
+      </div>
+      <nav aria-label="Contenido de la página">
+        <ul class="toc">
+          <li><a href="#o-lyhyesti">Joustava en breve</a></li>
+          <li><a href="#o-kenelle">Para quién es</a></li>
+          <li><a href="#o-suunnitelma">Tu propio plan</a></li>
+          <li><a href="#o-jumi">Cuando el trabajo no avanza</a></li>
+          <li><a href="#o-tavat">Formas de estudiar</a></li>
+          <li><a href="#o-opettajat">Dos docentes</a></li>
+          <li><a href="#o-tekoaly">Inteligencia artificial</a></li>
+          <li><a href="#o-tyossaoppiminen">Aprendizaje en el lugar de trabajo</a></li>
+          <li><a href="#o-etaopiskelu">Estudio a distancia</a></li>
+          <li><a href="#o-osuus">Tu parte</a></li>
+          <li><a href="#o-mukaan">Cómo unirte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <section class="block" id="o-lyhyesti">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Punto de partida</p>
+        <h2>Joustava en breve</h2>
+        <p class="lead">Obtienes la misma titulación y alcanzas los mismos objetivos de competencia que los demás<span class="dash"> – </span>pero no tienes que avanzar al mismo ritmo que ellos.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label">Qué es</p>
+          <h3>Tu propio ritmo</h3>
+          <p>Joustava es un grupo de estudio de la Titulación Profesional en Tecnologías de la Información y la Comunicación en el que los estudios se pueden organizar para que se adapten a tu situación. Puedes estudiar más rápido, más despacio o a un ritmo que cambia.</p>
+        </div>
+        <div>
+          <p class="caps label">Por qué</p>
+          <h3 id="o-periaatteet">Dos principios</h3>
+          <ul class="dots" aria-labelledby="o-periaatteet">
+            <li><span>Los estudios no deben causarte una ansiedad constante.</span></li>
+            <li><span>El ritmo de estudio, las tareas y la orientación se pueden adaptar a tu situación.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-kenelle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Para quién</p>
+        <h2>Situaciones en las que Joustava encaja</h2>
+      </div>
+      <ul class="dots">
+        <li><span>Tus estudios se han detenido o avanzas más despacio</span></li>
+        <li><span>Se te han acumulado tareas sin hacer</span></li>
+        <li><span>Te cuesta empezar las tareas o terminarlas</span></li>
+        <li><span>Ir al centro te supone una carga o has acumulado faltas de asistencia</span></li>
+        <li><span>Necesitas más orientación personal</span></li>
+        <li><span>Tu situación personal o tu salud te dificultan estudiar</span></li>
+        <li><span>Vuelves a los estudios, por ejemplo, después del servicio militar o de una baja por enfermedad</span></li>
+        <li><span>Quieres avanzar más rápido de lo habitual</span></li>
+      </ul>
+      <p class="aside">No hace falta esperar a que la situación se convierta en una crisis para venir a Joustava<span class="dash"> – </span>y tampoco tienes que saber de antemano qué tipo de ayuda necesitas. Lo averiguamos juntos.</p>
+    </div>
+  </section>
+
+  <section class="band band--laventeli" aria-labelledby="o-kaista-periaate">
+    <div class="wrap">
+      <p class="caps" id="o-kaista-periaate">Principio</p>
+      <div class="rule"></div>
+      <p class="statement statement--long">Avanzas a tu propio ritmo<span class="dash"> – </span>en Joustava no te puedes quedar atrás respecto a los demás, y no tienes que intentar seguir su ritmo.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="o-kaista-periaate">
+    <div class="wrap">
+      <div class="duo duo--3">
+        <div>
+          <h3>Tu propio plan</h3>
+          <p>Avanzas según tu propio plan personal.</p>
+        </div>
+        <div>
+          <h3>El tiempo no mide la competencia</h3>
+          <p>Cuánto tiempo estudias no dice nada de lo bueno que eres en lo tuyo ni como profesional.</p>
+        </div>
+        <div>
+          <h3>El objetivo más importante</h3>
+          <p>Aprendes lo que exige la titulación y encuentras una forma de estudiar que te funcione.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-suunnitelma">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En concreto</p>
+        <h2>Plan de estudios personal</h2>
+        <p class="lead">Se hace para ti un plan claro en el que ves qué haces ahora y qué harás después.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label" id="o-kaymme">Cuando empiezas, repasamos</p>
+          <ul class="dots" aria-labelledby="o-kaymme">
+            <li><span>qué has completado ya y qué te falta todavía</span></li>
+            <li><span>qué estás estudiando ahora mismo</span></li>
+            <li><span>en qué necesitas apoyo</span></li>
+            <li><span>qué objetivos tienes</span></li>
+            <li><span>qué te ha dificultado avanzar antes</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="caps label" id="o-kirjataan">En el plan se anota</p>
+          <ul class="dots" aria-labelledby="o-kirjataan">
+            <li><span>qué módulo de la titulación haces ahora y cuál después</span></li>
+            <li><span>de qué manera estudias y cómo demuestras tus competencias</span></li>
+            <li><span>cómo avanzan tus estudios de los módulos comunes (YTO)</span></li>
+            <li><span>cuándo se realizan tu aprendizaje en el lugar de trabajo y tus demostraciones de competencias</span></li>
+            <li><span>qué orientación y apoyo necesitas</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>Wilma.</strong> El plan se registra en el sistema Wilma para que tú mismo veas en qué punto estás. El plan se actualiza siempre que cambian tu situación, tus objetivos o tus necesidades de apoyo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-arki">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En concreto</p>
+        <h2>Objetivos del día a día</h2>
+        <p class="lead">Tu plan de estudios se divide en objetivos semanales y diarios<span class="dash"> – </span>nos centramos en una cosa y en un paso cada vez.</p>
+      </div>
+      <ol class="steps steps--short">
+        <li><h3>Qué tarea empiezas hoy</h3></li>
+        <li><h3>Qué haces esta semana</h3></li>
+        <li><h3>Cuál es tu próximo pequeño objetivo</h3></li>
+        <li><h3>Cuándo revisamos tu trabajo juntos</h3></li>
+        <li><h3>Cuándo está terminado tu trabajo</h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="o-jumi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Cuando el trabajo no avanza</h2>
+        <p class="lead">Si te atascas con una tarea, no nos limitamos a cambiar la fecha de entrega<span class="dash"> – </span>averiguamos juntos qué es lo que te ha frenado.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label" id="o-syyna">La causa puede ser, por ejemplo, que</p>
+          <ul class="dots" aria-labelledby="o-syyna">
+            <li><span>la tarea es demasiado grande o poco clara</span></li>
+            <li><span>no sabes por dónde empezar</span></li>
+            <li><span>las instrucciones son difíciles de entender</span></li>
+            <li><span>la forma de trabajar no te va bien</span></li>
+            <li><span>en ese momento tienes demasiada carga</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="caps label" id="o-voimme">Después podemos, por ejemplo,</p>
+          <ul class="dots" aria-labelledby="o-voimme">
+            <li><span>dividir la tarea en partes más pequeñas</span></li>
+            <li><span>hacer la tarea juntos</span></li>
+            <li><span>aclarar las instrucciones o cambiar la forma de trabajar</span></li>
+            <li><span>acordar otra forma de demostrar tus competencias</span></li>
+            <li><span>cambiar tu calendario</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside aside--brand">El objetivo no es buscar culpables, sino encontrar una forma de que puedas avanzar.</p>
+    </div>
+  </section>
+
+  <section class="block" id="o-tavat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Muchas formas de estudiar</h2>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label" id="o-voit">Puedes estudiar, por ejemplo,</p>
+          <ul class="dots" aria-labelledby="o-voit">
+            <li><span>con tareas normales o con tareas más acotadas y más cortas</span></li>
+            <li><span>en proyectos y a través del trabajo práctico</span></li>
+            <li><span>con ayuda de vídeos e imágenes</span></li>
+            <li><span>conversando con el docente</span></li>
+            <li><span>mostrando tus competencias en la práctica o explicándolas oralmente</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="caps label" id="o-materiaali">Recibes materiales</p>
+          <ul class="dots" aria-labelledby="o-materiaali">
+            <li><span>en texto</span></li>
+            <li><span>en imágenes y vídeos</span></li>
+            <li><span>en formato de audio</span></li>
+            <li><span>en una versión de lectura fácil</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>El objetivo es que alcances las competencias que exige la titulación.</strong> Adaptamos la forma en que aprendes y demuestras tus competencias. Así eliminamos obstáculos para el aprendizaje que no tienen que ver con la competencia profesional en sí.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-opettajat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Orientación</p>
+        <h2>Codocencia</h2>
+        <p class="lead">Te orientan un docente de formación profesional y un docente de educación especial de formación profesional. Parte de la semana enseñan juntos.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <h3>Docente de formación profesional</h3>
+          <p>Te ayuda con los contenidos de la titulación y con los estudios profesionales.</p>
+        </div>
+        <div>
+          <h3>Docente de educación especial de formación profesional</h3>
+          <p>Te ayuda a planificar las formas de estudiar, las tareas y las medidas de apoyo.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Los dos docentes saben juntos qué estás haciendo y en qué punto están tus estudios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-tekoaly">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>La inteligencia artificial como apoyo al estudio</h2>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label" id="o-avulla">Con ayuda de la inteligencia artificial, el docente puede</p>
+          <ul class="dots" aria-labelledby="o-avulla">
+            <li><span>aclarar el enunciado de una tarea</span></li>
+            <li><span>dividir el trabajo en pasos</span></li>
+            <li><span>hacer una lista de comprobación o un plan de trabajo para la semana</span></li>
+            <li><span>explicar de otra manera algo difícil</span></li>
+            <li><span>convertir los materiales en audio</span></li>
+            <li><span>adaptar los materiales a tu nivel de idioma</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="caps label" id="o-opit">Tú practicas</p>
+          <ul class="dots" aria-labelledby="o-opit">
+            <li><span>a pedir una pista o ayuda para empezar, en lugar de una respuesta ya hecha</span></li>
+            <li><span>a comprobar si el consejo de la inteligencia artificial tiene sentido</span></li>
+            <li><span>a usar la inteligencia artificial de forma responsable</span></li>
+          </ul>
+        </div>
+      </div>
+      <p>Puedes usar, por ejemplo, ChatGPT y Microsoft Copilot<span class="dash"> – </span>para ti, el uso de la inteligencia artificial es a la vez un apoyo para estudiar y una habilidad importante para el mundo laboral.</p>
+      <div class="callout">
+        <p><strong>La inteligencia artificial no hace las tareas por ti.</strong> Practicamos su uso de manera que entiendas el contenido que tú mismo produces y puedas explicar qué has hecho y qué has aprendido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-tyossaoppiminen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Aprendizaje en el lugar de trabajo flexible</h2>
+        <p class="lead">Tu aprendizaje en el lugar de trabajo no tiene que seguir el mismo esquema que el de los demás.</p>
+      </div>
+      <ul class="options">
+        <li>Solo algunos días a la semana</li>
+        <li>Con jornadas más cortas</li>
+        <li>En un periodo más largo de lo habitual</li>
+        <li>En partes más pequeñas</li>
+      </ul>
+      <div class="callout">
+        <p>Si el aprendizaje en un lugar de trabajo no es posible, en algunos casos podemos estudiar si puedes demostrar tus competencias en el centro educativo. Las soluciones se planifican siempre de forma personal, contigo y con los profesionales que haga falta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-etaopiskelu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Estudio a distancia acordado</h2>
+        <p class="lead">Estudiar a distancia no significa que te quedes solo con las tareas.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label">Acuerdo</p>
+          <p>El estudio a distancia puede ser posible cuando se ha acordado en tu plan de estudios personal. Tienes citas de orientación personales y periódicas por Teams con el docente.</p>
+        </div>
+        <div>
+          <p class="caps label" id="o-tapaamisissa">En las reuniones podemos</p>
+          <ul class="dots" aria-labelledby="o-tapaamisissa">
+            <li><span>repasar tus tareas</span></li>
+            <li><span>planificar tus próximos objetivos</span></li>
+            <li><span>resolver problemas</span></li>
+            <li><span>comprobar cómo avanzan tus estudios</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside aside--brand">También cuando estudias a distancia tienes un plan claro y contacto con el docente.</p>
+    </div>
+  </section>
+
+  <section class="block" id="o-ryhma">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Grupo</p>
+        <h2>Un grupo propio, muchos caminos</h2>
+        <p class="lead">Joustava no significa que estudies solo<span class="dash"> – </span>y no todos estudian en Joustava por necesitar apoyo especial.</p>
+      </div>
+      <p class="caps label" id="o-ryhmassa">En tu grupo hay estudiantes que</p>
+      <ul class="options options--3" aria-labelledby="o-ryhmassa">
+        <li>necesitan más apoyo de lo habitual</li>
+        <li>avanzan rápido</li>
+        <li>vuelven a los estudios después de una pausa</li>
+        <li>estudian en parte a distancia</li>
+        <li>necesitan un horario flexible</li>
+        <li>cursan estudios profesionales en el centro educativo en lugar del aprendizaje en el lugar de trabajo</li>
+      </ul>
+      <p class="aside">Tu camino puede ser diferente del de los demás.</p>
+    </div>
+  </section>
+
+  <section class="block" id="o-verkosto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Red de apoyo</p>
+        <h2>Colaboración con profesionales</h2>
+        <p class="lead" id="o-ammattilaiset">Joustava no sustituye a la orientación académica, a la atención sanitaria ni a los servicios de bienestar estudiantil<span class="dash"> – </span>colaboramos con los profesionales que te apoyan.</p>
+      </div>
+      <ul class="options options--3" aria-labelledby="o-ammattilaiset">
+        <li>Orientadores</li>
+        <li>Trabajadores sociales escolares</li>
+        <li>Psicólogos</li>
+        <li>Personal de enfermería escolar</li>
+        <li>Educadores</li>
+        <li>Otros profesionales de la red</li>
+      </ul>
+      <div class="callout">
+        <p>La tarea de Joustava es crear contigo una forma práctica de estudiar para que tus estudios puedan avanzar a partir de tu situación y tu punto de partida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o-osuus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Tu parte</p>
+        <h2>Qué te pide Joustava</h2>
+        <p class="lead" id="o-vaatii">Flexibilidad no significa que no tengas que hacer nada.</p>
+      </div>
+      <ul class="options options--3" aria-labelledby="o-vaatii">
+        <li>Participas en la elaboración de tu propio plan</li>
+        <li>Explicas tu situación con la mayor sinceridad posible</li>
+        <li>Intentas hacer lo acordado</li>
+      </ul>
+      <p class="big">No todo tiene que salir bien a la primera. Si un plan no funciona, dilo<span class="dash"> – </span>entonces lo cambiamos. El objetivo es encontrar una forma de estudiar con la que te puedas comprometer y que te permita avanzar paso a paso.</p>
+    </div>
+  </section>
+
+  <section class="block" id="o-yhteenveto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Resumen</p>
+        <h2>Lo más importante en Joustava</h2>
+        <p class="lead">Obtienes la misma titulación que los demás<span class="dash"> – </span>solo que los estudios se organizan para que se adapten a tu situación.</p>
+      </div>
+      <p class="caps label" id="o-tarkeinta">En Joustava recibes</p>
+      <ul class="dots" aria-labelledby="o-tarkeinta">
+        <li><span>un plan de estudios personal y claro</span></li>
+        <li><span>objetivos pequeños y concretos</span></li>
+        <li><span>orientación personal y formas de estudiar flexibles</span></li>
+        <li><span>ayuda para empezar y terminar las tareas</span></li>
+        <li><span>la posibilidad de avanzar a tu propio ritmo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="o-mukaan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Cómo unirte</h2>
+        <p class="lead">Habla con tu tutor del HOKS (plan personal de desarrollo de competencias) si quieres pasarte al grupo Joustava.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <h3>Dónde y cuándo</h3>
+          <p>Estudias en el aula 417 todos los días de 10:00 a 14:45.</p>
+        </div>
+        <div>
+          <h3>Docentes responsables</h3>
+          <ul class="contacts">
+            <li><b>Matti Seise</b>, docente de educación especial<br><a href="mailto:matti.seise@bc.fi">matti.seise@bc.fi</a></li>
+            <li><b>Antti Honkasalo</b><br><a href="mailto:antti.honkasalo@bc.fi">antti.honkasalo@bc.fi</a></li>
+          </ul>
+          <p>Encontrarás más información en la <a href="https://www.bc.fi/opiskelu/oppimisymparistot/joustava" target="_blank" rel="noopener">página de Joustava de Business College (en finés)</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="o-kaista-loppu">
+    <div class="wrap">
+      <p class="caps" id="o-kaista-loppu">Business College Helsinki · Joustava, grupo de estudio</p>
+      <div class="rule"></div>
+      <p class="statement statement--long">Lo resolvemos juntos<span class="dash"> – </span>nuestra tarea es ayudarte a encontrar una forma de estudiar con la que tus estudios avancen de verdad.</p>
+    </div>
+  </section>
+</article>
+
+<article class="view" id="esittely">
+  <div class="cover">
+    <div class="wrap">
+      <div class="cover-grid">
+      <div class="cover-main">
+      <p class="caps">Business College Helsinki · Titulación Profesional en Tecnologías de la Información y la Comunicación</p>
+      <div class="rule"></div>
+      <p class="star-line"><span class="star-mark" aria-hidden="true"></span>Presentación del grupo</p>
+      <h1>Joustava <em>grupo de estudio</em></h1>
+      <p class="lead">La misma titulación y las mismas competencias que en los demás grupos. La flexibilidad está en el ritmo, en las formas de trabajar y en la orientación.</p>
+      </div>
+      <svg class="cover-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M100 50C52.63 51.45 51.45 52.63 50 100C48.55 52.63 47.37 51.45 0 50C47.37 48.55 48.55 47.37 50 0C51.45 47.37 52.63 48.55 100 50Z"/></svg>
+      </div>
+      <nav aria-label="Contenido de la página">
+        <ul class="toc">
+          <li><a href="#mika">Qué es Joustava</a></li>
+          <li><a href="#kenelle">Para quién es</a></li>
+          <li><a href="#alku">El inicio de los estudios</a></li>
+          <li><a href="#arki">El día a día</a></li>
+          <li><a href="#opettajat">Dos docentes</a></li>
+          <li><a href="#opiskelutavat">Formas de estudiar</a></li>
+          <li><a href="#tekoaly">Inteligencia artificial</a></li>
+          <li><a href="#tyossaoppiminen">Aprendizaje en el lugar de trabajo</a></li>
+          <li><a href="#etaopiskelu">Estudio a distancia</a></li>
+          <li><a href="#yhteistyo">Colaboración</a></li>
+          <li><a href="#kaytanto">Información práctica</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <section class="block" id="mika">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Joustava</p>
+        <h2>Una forma propia de estudiar y de avanzar hacia la titulación</h2>
+      </div>
+      <p class="big">Joustava es un grupo de estudio de la Titulación Profesional en Tecnologías de la Información y la Comunicación de Business College Helsinki en el que los estudios se organizan según las competencias, los objetivos, las necesidades de apoyo y la situación personal de cada estudiante. El objetivo es encontrar para cada persona una forma de estudiar que funcione y de avanzar hacia la titulación y el mundo laboral.</p>
+      <div class="callout">
+        <p><strong>En Joustava se obtiene la misma titulación y se persiguen las mismas competencias que en los demás grupos.</strong> La flexibilidad se refleja en el ritmo de estudio, las formas de trabajar, la orientación y la organización práctica. Cada estudiante avanza según su plan personal, por lo que no tiene que comparar su progreso con el ritmo de los demás.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="kenelle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Grupo</p>
+        <h2>¿Para quién es Joustava?</h2>
+      </div>
+      <div class="facts">
+        <div class="fact"><b data-count="60" data-prefix="~">~60</b><span>estudiantes en el grupo</span></div>
+        <div class="fact"><b>aprox. ½</b><span>necesita apoyo especial</span></div>
+      </div>
+      <p class="aside">El grupo atiende también a estudiantes que quieren acelerar sus estudios, que vuelven a estudiar después de una pausa o que necesitan una organización de los estudios adaptada a su situación personal.</p>
+      <h3>Joustava puede ser una buena opción, por ejemplo, cuando</h3>
+      <ul class="dots">
+        <li><span>los estudios se han ralentizado o detenido y se han acumulado tareas sin hacer</span></li>
+        <li><span>resulta difícil empezar las tareas, organizar el trabajo o terminar las tareas</span></li>
+        <li><span>el estudiante necesita más orientación personal de lo habitual</span></li>
+        <li><span>la salud, la carga o la situación personal dificultan los estudios</span></li>
+        <li><span>el estudiante vuelve a los estudios, por ejemplo, después del servicio militar o de una baja por enfermedad</span></li>
+        <li><span>el estudiante quiere avanzar más rápido de lo habitual</span></li>
+        <li><span>un periodo habitual de aprendizaje en el lugar de trabajo no es posible o no es adecuado.</span></li>
+      </ul>
+      <p class="aside">La necesidad de apoyo se valora junto con el estudiante. El paso a Joustava se puede planificar ya antes de que la situación se convierta en una crisis.</p>
+    </div>
+  </section>
+
+  <section class="band band--laventeli" aria-labelledby="kaista-polku">
+    <div class="wrap">
+      <p class="caps" id="kaista-polku">Un itinerario de estudios personal y un día a día claro</p>
+      <div class="rule"></div>
+      <p class="statement">El estudiante sabe qué hace ahora, qué hará después y cuándo se revisa su progreso con el docente.</p>
+    </div>
+  </section>
+
+  <section class="block" id="alku">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Itinerario</p>
+        <h2>Al inicio de los estudios</h2>
+        <p class="lead">Al mismo tiempo se analiza qué ha dificultado antes el avance de los estudios.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Evaluación inicial</h3>
+            <p>Al inicio de los estudios se evalúan las competencias previas, los estudios completados y pendientes, los objetivos del estudiante y sus necesidades de orientación y apoyo.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Plan personal en Wilma</h3>
+            <p>En el plan se registran los módulos de la titulación que se van a cursar, su orden, las formas de estudio y la manera de demostrar las competencias. El plan tiene en cuenta también los módulos comunes de la titulación (YTO), el aprendizaje en el lugar de trabajo, las demostraciones de competencias y las medidas de apoyo necesarias. El plan se actualiza cuando cambian la situación y las necesidades.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="arki">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">El día a día</p>
+        <h2>Cuando el trabajo se detiene</h2>
+        <p class="lead">Los objetivos a largo plazo se convierten en tareas concretas semanales y diarias. Un día a día previsible favorece las rutinas de estudio y ayuda a gestionar la carga de trabajo.</p>
+      </div>
+      <p class="big">Si el trabajo se detiene, los docentes averiguan la causa junto con el estudiante.</p>
+      <ul class="options">
+        <li>Se divide la tarea</li>
+        <li>Se aclaran las instrucciones</li>
+        <li>Se cambia la forma de trabajar</li>
+        <li>Se modifica el calendario</li>
+      </ul>
+      <p class="soft">El progreso se sigue de forma periódica para poder dirigir a tiempo el apoyo necesario.</p>
+    </div>
+  </section>
+
+  <section class="block" id="opettajat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Codocencia</p>
+        <h2>Dos docentes apoyan al estudiante</h2>
+        <p class="lead">Orientan al grupo un docente de formación profesional y un docente de educación especial de formación profesional. Parte de la semana se enseña en codocencia.</p>
+      </div>
+      <p class="big">Hay 17,5 horas de clase a la semana, de las cuales 12,5 horas son de codocencia.</p>
+      <div class="duo">
+        <div>
+          <p class="caps label">Docente de formación profesional</p>
+          <h3>Contenidos de la titulación</h3>
+          <p>Se encarga de enseñar los contenidos de la titulación y del avance de los estudios profesionales.</p>
+        </div>
+        <div>
+          <p class="caps label">Docente de educación especial de formación profesional</p>
+          <h3>Apoyo y adaptación</h3>
+          <p>Se encarga de elaborar y actualizar los planes de apoyo especial del grupo y de adaptar las formas de estudio, las tareas y las medidas de apoyo.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Los docentes comparten la responsabilidad de orientar al grupo y mantienen una visión común del progreso de los estudiantes. Así, el estudiante recibe ayuda rápidamente y la orientación se puede dirigir a lo que necesita en cada momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="opiskelutavat">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Formas de estudiar</p>
+        <h2>Formas de estudio variadas</h2>
+        <p class="lead">En los estudios se utilizan tareas, proyectos, trabajo práctico y orientación personal.</p>
+      </div>
+      <p class="caps label" id="materiaalit">Materiales</p>
+      <ul class="options options--brand" aria-labelledby="materiaalit">
+        <li>en texto</li>
+        <li>en imágenes</li>
+        <li>en vídeo</li>
+        <li>en audio</li>
+      </ul>
+      <p>Las instrucciones y los conjuntos de tareas se adaptan a la forma de aprender y a las competencias lingüísticas del estudiante. Las formas de demostrar las competencias se planifican de manera individual, de acuerdo con los requisitos de la titulación.</p>
+      <div class="callout">
+        <p><strong>El objetivo es eliminar obstáculos para el aprendizaje y ayudar al estudiante a alcanzar las competencias que exige la titulación.</strong> Se tienen en cuenta las competencias ya adquiridas, y a los estudiantes que avanzan rápido se les pueden ofrecer conjuntos de tareas más exigentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tekoaly">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Inteligencia artificial</p>
+        <h2>La inteligencia artificial como apoyo al estudio</h2>
+        <p class="lead">En los estudios se utiliza la inteligencia artificial, por ejemplo ChatGPT y Microsoft Copilot.</p>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label" id="hyodynnetaan">Con ayuda de la inteligencia artificial, el docente puede</p>
+          <ul class="dots" aria-labelledby="hyodynnetaan">
+            <li><span>aclarar el enunciado de una tarea</span></li>
+            <li><span>dividir el trabajo en pasos</span></li>
+            <li><span>ofrecer una explicación alternativa</span></li>
+            <li><span>convertir los materiales en audio</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="caps label" id="harjoitellaan">El estudiante practica</p>
+          <ul class="dots" aria-labelledby="harjoitellaan">
+            <li><span>a pedir una pista o ayuda para empezar, en lugar de una respuesta ya hecha</span></li>
+            <li><span>a comprobar si el consejo de la inteligencia artificial tiene sentido</span></li>
+            <li><span>a usar la inteligencia artificial de forma responsable</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>El estudiante debe entender el contenido que produce y ser capaz de explicar sus propias competencias.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--taivas" aria-labelledby="kaista-jarjestelyt">
+    <div class="wrap">
+      <p class="caps" id="kaista-jarjestelyt">Organización flexible de los estudios</p>
+      <div class="rule"></div>
+      <p class="statement">El aprendizaje en el lugar de trabajo se planifica según las necesidades del estudiante.</p>
+    </div>
+  </section>
+
+  <section class="block" id="tyossaoppiminen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Aprendizaje en el lugar de trabajo</p>
+        <h2>El periodo puede realizarse de muchas maneras</h2>
+      </div>
+      <ul class="options">
+        <li>solo algunos días a la semana</li>
+        <li>con jornadas más cortas</li>
+        <li>en un periodo más largo</li>
+        <li>en partes más pequeñas</li>
+      </ul>
+      <p class="big">Al buscar un lugar de trabajo adecuado se tienen en cuenta los puntos fuertes y las necesidades de apoyo del estudiante. La orientación y el contacto continúan durante todo el periodo.</p>
+      <div class="callout">
+        <p>Si el aprendizaje en el lugar de trabajo no es posible, se puede estudiar de forma individual la posibilidad de adquirir y demostrar las competencias en el centro educativo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="etaopiskelu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Estudio a distancia</p>
+        <h2>El estudio a distancia como organización acordada</h2>
+        <p class="lead">También el estudio a distancia puede ser posible como una organización acordada de forma personal.</p>
+      </div>
+      <div class="duo duo--plain">
+        <div>
+          <p class="caps label" id="kuuluu">Incluye</p>
+          <ul class="dots" aria-labelledby="kuuluu">
+            <li><span>un plan claro</span></li>
+            <li><span>seguimiento del progreso</span></li>
+            <li><span>orientación personal periódica por Teams</span></li>
+          </ul>
+        </div>
+        <div class="fact"><b data-count="60" data-suffix=" min" data-delay="0.6">60 min</b> <span>La reunión de orientación es semanal y dura una hora.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="yhteistyo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">Colaboración</p>
+        <h2>Colaboración y participación del estudiante</h2>
+      </div>
+      <div class="duo">
+        <div>
+          <p class="caps label">Red de apoyo</p>
+          <p>Cuando es necesario, Joustava colabora con los orientadores, los servicios de bienestar estudiantil, la atención sanitaria y otros agentes de la red de apoyo del estudiante. La tarea del grupo es crear una organización práctica de los estudios que permita avanzar a partir de la situación del estudiante.</p>
+        </div>
+        <div>
+          <p class="caps label">Estudiante</p>
+          <p>El estudiante participa en la elaboración de su propio plan, prueba las formas de trabajar acordadas y avisa si alguna organización no funciona.</p>
+        </div>
+      </div>
+      <p class="aside aside--brand">El objetivo es reforzar la capacidad de acción del estudiante, sus experiencias de éxito y su preparación para avanzar hacia la titulación y el mundo laboral.</p>
+    </div>
+  </section>
+
+  <section class="block" id="kaytanto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <p class="caps">En la práctica</p>
+        <h2>Información práctica</h2>
+      </div>
+      <div class="duo duo--3">
+        <div>
+          <h3>Dónde y cuándo</h3>
+          <p>Las clases se imparten en el aula 417 todos los días de 10:00 a 14:45.</p>
+        </div>
+        <div>
+          <h3>Incorporación al grupo</h3>
+          <p>Es posible pasarse a Joustava en cualquier momento del año. Primero, el estudiante habla del cambio con su tutor del HOKS.</p>
+          <p>Los estudiantes de otros grupos pueden cursar en Joustava estudios pendientes u optativos sin cambiar de grupo.</p>
+        </div>
+        <div>
+          <h3>Docentes responsables</h3>
+          <ul class="contacts">
+            <li><b>Matti Seise</b>, docente de educación especial<br><a href="mailto:matti.seise@bc.fi">matti.seise@bc.fi</a></li>
+            <li><b>Antti Honkasalo</b><br><a href="mailto:antti.honkasalo@bc.fi">antti.honkasalo@bc.fi</a></li>
+          </ul>
+          <p>Encontrarás más información en la <a href="https://www.bc.fi/opiskelu/oppimisymparistot/joustava" target="_blank" rel="noopener">página de Joustava de Business College (en finés)</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="kaista-loppu">
+    <div class="wrap">
+      <p class="caps" id="kaista-loppu">Business College Helsinki · Joustava, grupo de estudio</p>
+      <div class="rule"></div>
+      <p class="statement statement--pair"><span>La misma titulación y las mismas competencias.</span> <span>Tu propio ritmo, tu propio camino.</span></p>
+    </div>
+  </section>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Joustava, grupo de estudio · Business College Helsinki</p>
+    <p>Titulación Profesional en Tecnologías de la Información y la Comunicación</p>
+    <p class="note">Esta página se ha traducido del finés con ayuda de inteligencia artificial. Si hay diferencias entre las versiones, prevalece la página en finés.</p>
+    <img class="ai-modified-badge" src="../assets/ai-modified-badge.svg" width="99" height="22" alt="Contenido editado con inteligencia artificial">
+  </div>
+</footer>
+
+<script>
+/* Kielivalikko: kielen vaihto säilyttää avoimen näkymän (#opiskelijalle tai #esittely), ja valikko
+   sulkeutuu, kun sen ulkopuolelle napsautetaan tai painetaan Esc. */
+(function () {
+  var menu = document.querySelector('.lang');
+  if (!menu) return;
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a && location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
+</script>
+
+<script>
+/* Näkökulman vaihto. Kummallakin näkymällä on oma linkkinsä (#opiskelijalle ja #esittely), ja osion
+   linkki avaa sen näkymän, jossa osio on. Ilman skriptiä näkymät ovat sivulla peräkkäin. */
+(function () {
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.switch a'));
+  if (views.length < 2) return;
+  var current = views[0];
+  function apply(fromClick) {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var target = id ? document.getElementById(id) : null;
+    var view = target ? target.closest('.view') : null;
+    if (view) current = view;
+    views.forEach(function (v) { v.hidden = v !== current; });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (target && view && target !== view) target.scrollIntoView();
+    else if (fromClick && target === view) window.scrollTo(0, 0);
+  }
+  apply(false);
+  window.addEventListener('hashchange', function () { apply(true); });
+})();
+</script>
+
+<script>
+/* Diaesityksen animaatiot vieritettävälle sivulle. Skripti merkitsee animoitavat kohdat, lisää juureen
+   luokan .anim ja käynnistää kunkin ryhmän, kun se vierii näkyviin. Jos jokin epäonnistuu, luokkaa ei
+   lisätä ja sivu näkyy kokonaan ilman animaatioita. */
+(function () {
+  var root = document.documentElement;
+  if (!window.matchMedia || !window.requestAnimationFrame) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    var groups = [];
+    function all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+    function delay(el, d) { el.style.setProperty('--d', d.toFixed(2) + 's'); }
+    function anim(el, kind, d) { if (!el) return; el.setAttribute('data-a', kind); delay(el, d || 0); }
+
+    /* Pilkkoo tekstin sanoiksi, jotka nousevat yksi kerrallaan. Palauttaa seuraavan sanan viiveen. */
+    function words(el, d, step) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { d = words(n, d, step); return; }
+        if (n.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span');
+          var inner = document.createElement('span');
+          w.className = 'w';
+          inner.textContent = part;
+          anim(inner, 'up', d);
+          d += step;
+          w.appendChild(inner);
+          frag.appendChild(w);
+        });
+        el.replaceChild(frag, n);
+      });
+      return d;
+    }
+
+    /* Kansi: sama järjestys kuin esityksen kansidiassa. */
+    all('.cover .wrap').forEach(function (cover) {
+      anim(cover.querySelector('.caps'), 'head', .1);
+      anim(cover.querySelector('.rule'), 'draw', .3);
+      anim(cover.querySelector('.star-line'), 'fade', .5);
+      anim(cover.querySelector('.star-line span'), 'star', .5);
+      anim(cover.querySelector('.cover-star'), 'star', .25);
+      anim(cover.querySelector('h1'), 'rise', .35);
+      anim(cover.querySelector('h1 em'), 'rise', .7);
+      anim(cover.querySelector('.lead'), 'rise', 1.1);
+      anim(cover.querySelector('nav'), 'fade', 1.5);
+      groups.push(cover);
+    });
+
+    /* Väliotsikkokaistat: verho, otsake, viiva ja lause sana kerrallaan. */
+    all('.band').forEach(function (band) {
+      anim(band, 'curtain', 0);
+      anim(band.querySelector('.caps'), 'fade', .7);
+      anim(band.querySelector('.rule'), 'draw', .85);
+      var statement = band.querySelector('.statement');
+      if (statement) words(statement, 1, .07);
+      groups.push(band);
+    });
+
+    /* Osioiden otsikot */
+    all('.sec-head').forEach(function (head) {
+      anim(head.querySelector('.rule'), 'draw', 0);
+      anim(head.querySelector('.caps'), 'fade', .15);
+      anim(head.querySelector('h2'), 'head', .1);
+      anim(head.querySelector('.lead'), 'rise', .35);
+      groups.push(head);
+    });
+
+    /* Osioiden sisältö: jokainen lohko on oma ryhmänsä, ja sen osat tulevat porrastetusti. */
+    all('.block .wrap > *').forEach(function (g) {
+      if (g.classList.contains('sec-head')) return;
+      if (g.matches('.facts, .duo')) {
+        Array.prototype.slice.call(g.children).forEach(function (col, i) {
+          var d = i * .15;
+          delay(col, d);
+          Array.prototype.slice.call(col.children).forEach(function (child, j) {
+            if (child.matches('.dots')) {
+              all('li', child).forEach(function (li, n) { anim(li, 'rise', d + .15 + n * .08); });
+            } else {
+              anim(child, 'rise', d + .1 + j * .15);
+            }
+          });
+        });
+      } else if (g.matches('.options--brand')) {
+        all('li', g).forEach(function (li, i) { delay(li, i * .1); words(li, .1 + i * .1, 0); });
+      } else if (g.matches('.options')) {
+        all('li', g).forEach(function (li, i) { anim(li, 'rise', i * .12); });
+      } else if (g.matches('.steps')) {
+        all('li', g).forEach(function (li, i) { anim(li, 'rise', i * .25); });
+      } else if (g.matches('.dots')) {
+        all('li', g).forEach(function (li, i) { anim(li, 'rise', i * .08); });
+      } else {
+        anim(g, 'rise', 0);
+      }
+      groups.push(g);
+    });
+
+    /* Luvut laskevat nollasta ylös, kuten esityksessä. */
+    function count(el) {
+      var target = +el.getAttribute('data-count');
+      var prefix = el.getAttribute('data-prefix') || '';
+      var suffix = el.getAttribute('data-suffix') || '';
+      var t0 = performance.now() + (+(el.getAttribute('data-delay') || .3)) * 1000;
+      var dur = 1800;
+      el.textContent = prefix + '0' + suffix;
+      function frame(now) {
+        var k = Math.min(1, Math.max(0, (now - t0) / dur));
+        el.textContent = prefix + Math.round(target * (1 - Math.pow(1 - k, 4))) + suffix;
+        if (k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function show(g) {
+      g.classList.add('in');
+      all('[data-count]', g).forEach(count);
+    }
+
+    /* Ryhmä käynnistyy, kun sen yläreuna nousee ikkunan alareunan yläpuolelle (10 % marginaalilla).
+       Sama ehto kattaa myös ohi vieritetyt ryhmät, joten mikään näkyvissä tai ylempänä oleva ei jää
+       piiloon. Piilossa olevan näkymän ryhmät odottavat, kunnes näkymä avataan. */
+    var pending = groups.slice();
+    var queued = false;
+    function check() {
+      queued = false;
+      var line = window.innerHeight * .9;
+      pending = pending.filter(function (g) {
+        if (!g.getClientRects().length) return true;
+        if (g.getBoundingClientRect().top >= line) return true;
+        show(g);
+        return false;
+      });
+    }
+    function queue() {
+      if (queued || !pending.length) return;
+      queued = true;
+      requestAnimationFrame(check);
+      setTimeout(check, 120); /* varmistus, jos selain viivyttää piirtokehystä */
+    }
+    root.classList.add('anim');
+    check();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('load', queue);
+  } catch (err) {
+    root.classList.remove('anim');
+  }
+})();
+</script>
+</body>
+</html>

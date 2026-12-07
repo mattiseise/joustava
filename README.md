@@ -19,10 +19,25 @@ Koko sivu on tiedostossa `index.html`. Se on sivun ainoa lähde: tekstit, tyylit
 
 Kun muutos on `main`-haarassa, GitHub Pages päivittää sivun noin minuutissa.
 
+## Kieliversiot
+
+Sivu on suomen lisäksi englanniksi (`en/`), ruotsiksi (`sv/`), espanjaksi (`es/`), viroksi (`et/`), arabiaksi (`ar/`), ukrainaksi (`uk/`) ja venäjäksi (`ru/`). Kieli valitaan logokaistan kielivalikosta, ja valinta säilyttää avoimen näkymän.
+
+Käännetyt sivut rakennetaan `index.html`:stä, joten niitä ei muokata käsin. Käännökset ovat tiedostoissa `kaannokset/<kieli>.json`: avain on suomenkielinen teksti ja arvo sen käännös.
+
+Kun muutat suomenkielistä tekstiä:
+
+1. `python3 kielet.py poimi` lisää muuttuneet tekstit käännöstiedostoihin tyhjinä ja poistaa vanhat.
+2. Käännä tyhjät kohdat (HTML-merkinnät säilytetään sellaisinaan).
+3. `python3 kielet.py rakenna` rakentaa kieliversiot ja kertoo, mitkä tekstit ovat vielä kääntämättä. Kääntämätön teksti näkyy kieliversiossa suomeksi.
+
+Jos muutat vain rakennetta, tyylejä tai skriptejä, riittää `python3 kielet.py rakenna`. Käännökset on tehty tekoälyllä, ja käännetyn sivun alatunniste kertoo, että suomenkielinen sivu on ratkaiseva.
+
 ## Muut tiedostot
 
 - `logot/bc-vaaka-luumu.svg` on Business Collegen logo brand bookista (versio 2.1). `logot/bc.svg` on vanha, bc.fi-sivuston logo.
 - Ilme noudattaa Business Collegen brand bookia 2.1: värit, fontit (Bricolage Grotesque ja Gotham, verkossa Montserrat) ja tähtielementti tulevat BC Design Systemistä.
+- `assets/ai-modified-badge.svg` on EU:n tekoälymerkintä (AI modified) alatunnisteessa.
 - `artifaktiksi.py` tekee sivusta Claude-artifaktin lähteen: `python artifaktiksi.py index.html sivu.html`. Tiedostoa `sivu.html` ei versioida.
 
 ## Lähteet
