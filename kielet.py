@@ -35,15 +35,15 @@ ERIKOISAVAIMET = (HUOMAUTUS, NIMI)
 
 # Valikon tunnukset: lippu, tai kielen kirjain silloin, kun kieltä puhutaan monessa maassa (Matin päätös 7.12.2026:
 # arabialle ja venäjälle ei maan lippua).
-_LIPPU = '<svg class="flag" viewBox="%s" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">%s</svg>'
+_LIPPU = '<svg class="flag" viewBox="%s" width="%s" height="%s" aria-hidden="true" focusable="false">%s</svg>'
 TUNNUS = {
-    'fi': _LIPPU % ('0 0 18 11', '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
-    'en': _LIPPU % ('0 0 60 30', '<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>'),
-    'sv': _LIPPU % ('0 0 16 10', '<rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/>'),
-    'es': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'),
-    'et': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#0072CE"/><rect y=".667" width="3" height=".667" fill="#000"/>'),
+    'fi': _LIPPU % ('0 0 18 11', 23, 14, '<rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002F6C"/><rect y="4" width="18" height="3" fill="#002F6C"/>'),
+    'en': _LIPPU % ('0 0 60 30', 28, 14, '<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>'),
+    'sv': _LIPPU % ('0 0 16 10', 22, 14, '<rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/>'),
+    'es': _LIPPU % ('0 0 3 2', 21, 14, '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'),
+    'et': _LIPPU % ('0 0 33 21', 22, 14, '<rect width="33" height="21" fill="#fff"/><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000"/>'),
     'ar': '<span class="flag flag--txt" aria-hidden="true">ع</span>',
-    'uk': _LIPPU % ('0 0 3 2', '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
+    'uk': _LIPPU % ('0 0 3 2', 21, 14, '<rect width="3" height="2" fill="#FFD700"/><rect width="3" height="1" fill="#0057B7"/>'),
     'ru': '<span class="flag flag--txt" aria-hidden="true">Я</span>',
 }
 LISAPAA = {
