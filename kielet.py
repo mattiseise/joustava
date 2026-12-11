@@ -8,8 +8,8 @@ avulla, joten rakenne, tyylit ja skriptit pysyvät kaikissa kielissä samoina.
   python3 kielet.py rakenna   Kirjoittaa kielivalikon index.html:ään ja rakentaa sivut <kieli>/index.html.
                               Kääntämättömät tekstit jäävät suomeksi, ja skripti luettelee ne.
 
-Käännettävä yksikkö on tekstilohkon (title, p, h1-h3, li, summary, div.fact ja irralliset linkit) koko sisältö
-HTML-merkintöineen, sekä alt- ja aria-label-määritteet ja kuvausmetat. Avaimena on suomenkielinen
+Käännettävä yksikkö on tekstilohkon (title, p, h1-h3, li, summary, button, div.fact ja irralliset linkit) koko
+sisältö HTML-merkintöineen, sekä alt-, aria-label- ja title-määritteet ja kuvausmetat. Avaimena on suomenkielinen
 teksti, jossa välilyönnit on tiivistetty. Kun suomenkielistä tekstiä muutetaan, sen käännös
 pitää tehdä uudelleen: aja poimi, käännä tyhjät kohdat ja aja rakenna.
 """
@@ -63,9 +63,9 @@ JUURI = os.path.dirname(os.path.abspath(__file__))
 LAHDE = os.path.join(JUURI, 'index.html')
 KANSIO = os.path.join(JUURI, 'kaannokset')
 
-LOHKO = re.compile(r'<(title|p|h1|h2|h3|li|summary|a)\b([^>]*)>|<div class="fact">')
+LOHKO = re.compile(r'<(title|p|h1|h2|h3|li|summary|button|a)\b([^>]*)>|<div class="fact">')
 LAPSILOHKO = re.compile(r'<(p|h[1-6]|div|ul|ol|li|section|nav|summary)\b')
-MAARITE = re.compile(r'\b(alt|aria-label)="([^"]*)"')
+MAARITE = re.compile(r'\b(alt|aria-label|title)="([^"]*)"')
 META = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
 KIRJAIN = re.compile(r'[^\W\d_]')
 

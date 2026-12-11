@@ -9,6 +9,12 @@ Sivulla on kaksi näkymää, joilla on omat linkkinsä:
 - Opiskelijalle: https://mattiseise.github.io/joustava/#opiskelijalle
 - Ryhmän esittely: https://mattiseise.github.io/joustava/#esittely
 
+## Diaesitys
+
+Logokaistan Diaesitys-painike näyttää avoimen näkymän dioina. Kansi, jokainen osio ja jokainen väliotsikkokaista ovat omia diojaan. Kaista ja sitä seuraava otsikoton osio ovat samalla dialla. Diat tehdään sivun omista osioista, joten erillistä diasisältöä ei ylläpidetä. Sisältö skaalautuu ruutuun: isolla näytöllä se suurenee hieman, ja pitkä dia pienenee. Jos dia ei silti mahdu (lähinnä puhelimessa), se vierii.
+
+Ohjaus: nuolinäppäimet, PageUp/PageDown, välilyönti, Home/End, F (koko näyttö) ja Esc (lopetus). Kosketusnäytöllä diaa vaihdetaan pyyhkäisemällä. Kun esitys lopetetaan, sivu jää viimeksi näytetyn dian kohdalle.
+
 ## Muokkaaminen
 
 Koko sivu on tiedostossa `index.html`. Se on sivun ainoa lähde: tekstit, tyylit ja skriptit ovat samassa tiedostossa.

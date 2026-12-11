@@ -8,6 +8,8 @@
  "Näkökulma": "Перегляд",
  "Opiskelijalle": "Для студента",
  "Ryhmän esittely": "Про групу",
+ "Näytä avoin näkymä dioina": "Показати відкритий розділ як слайди",
+ "Diaesitys": "Слайд-шоу",
  "Business College Helsinki · Tieto- ja viestintätekniikan perustutkinto": "Business College Helsinki · Базова професійна кваліфікація з інформаційно-комунікаційних технологій",
  "<span class=\"star-mark\" aria-hidden=\"true\"></span>Esittely sinulle, joka mietit, olisiko Joustava sinulle oikea paikka": "<span class=\"star-mark\" aria-hidden=\"true\"></span>Для тебе, якщо ти думаєш, чи підходить тобі Joustava",
  "Joustava <em>opiskeluryhmä</em>": "Joustava <em>навчальна група</em>",
@@ -295,5 +297,10 @@
  "<span>Sama tutkinto ja sama osaaminen.</span> <span>Oma tahti, oma polku.</span>": "<span>Та сама кваліфікація і ті самі навички.</span> <span>Свій темп, свій шлях.</span>",
  "Joustava opiskeluryhmä · Business College Helsinki": "Навчальна група Joustava · Business College Helsinki",
  "Tieto- ja viestintätekniikan perustutkinto": "Базова професійна кваліфікація з інформаційно-комунікаційних технологій",
- "Sisältöä on muokattu tekoälyllä": "Зміст опрацьовано за допомогою штучного інтелекту"
+ "Sisältöä on muokattu tekoälyllä": "Зміст опрацьовано за допомогою штучного інтелекту",
+ "Diaesityksen ohjaus": "Керування слайд-шоу",
+ "Lopeta": "Завершити",
+ "Edellinen dia": "Попередній слайд",
+ "Seuraava dia": "Наступний слайд",
+ "Koko näyttö": "На весь екран"
 }

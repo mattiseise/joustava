@@ -8,6 +8,8 @@
  "Näkökulma": "Perspectiva",
  "Opiskelijalle": "Para estudiantes",
  "Ryhmän esittely": "Presentación del grupo",
+ "Näytä avoin näkymä dioina": "Mostrar la vista abierta como diapositivas",
+ "Diaesitys": "Presentación",
  "Business College Helsinki · Tieto- ja viestintätekniikan perustutkinto": "Business College Helsinki · Titulación Profesional en Tecnologías de la Información y la Comunicación",
  "<span class=\"star-mark\" aria-hidden=\"true\"></span>Esittely sinulle, joka mietit, olisiko Joustava sinulle oikea paikka": "<span class=\"star-mark\" aria-hidden=\"true\"></span>Una presentación para ti, si te preguntas si Joustava es el lugar adecuado para ti",
  "Joustava <em>opiskeluryhmä</em>": "Joustava <em>grupo de estudio</em>",
@@ -295,5 +297,10 @@
  "<span>Sama tutkinto ja sama osaaminen.</span> <span>Oma tahti, oma polku.</span>": "<span>La misma titulación y las mismas competencias.</span> <span>Tu propio ritmo, tu propio camino.</span>",
  "Joustava opiskeluryhmä · Business College Helsinki": "Joustava, grupo de estudio · Business College Helsinki",
  "Tieto- ja viestintätekniikan perustutkinto": "Titulación Profesional en Tecnologías de la Información y la Comunicación",
- "Sisältöä on muokattu tekoälyllä": "Contenido editado con inteligencia artificial"
+ "Sisältöä on muokattu tekoälyllä": "Contenido editado con inteligencia artificial",
+ "Diaesityksen ohjaus": "Controles de la presentación",
+ "Lopeta": "Salir",
+ "Edellinen dia": "Diapositiva anterior",
+ "Seuraava dia": "Diapositiva siguiente",
+ "Koko näyttö": "Pantalla completa"
 }

@@ -495,6 +495,109 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
 /* Arabian kirjaimet liittyvät toisiinsa, joten harvennus rikkoisi sanat. */
 [lang="ar"] * { letter-spacing: 0 !important; }
 
+/* Diaesitys. Avoin näkymä näytetään dioina: kansi, jokainen osio ja jokainen väliotsikkokaista on oma
+   diansa. Kaista ja sitä seuraava otsikoton osio ovat samalla dialla. Painike on logokaistassa yhtä
+   huomaamaton kuin kielivalikko, ja ohjauspalkki on alareunassa vain esityksen ajan. Ikonit ovat
+   maskeja, jotta painikkeissa on pelkkä teksti ja se kääntyy kielet.py:llä. */
+:root {
+  --deck-h: 64px;
+  --i-deck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h20M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4M12 15v3M8 21l4-3 4 3'/%3E%3Cpath d='M10 7v5l4-2.5z' fill='black'/%3E%3C/svg%3E");
+  --i-prev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+  --i-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+  --i-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+  --i-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E");
+  --i-full-exit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E");
+}
+.deck-open, .deck-btn { font: 600 .875rem/1.2 var(--sans); cursor: pointer; }
+.deck-open::before, .deck-btn::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+.deck-open {
+  --i: var(--i-deck);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--plate-brand);
+}
+.deck-open:hover { border-color: var(--plate-brand); }
+
+.deck {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--deck-h) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--gutter-r) env(safe-area-inset-bottom, 0px) var(--gutter-l);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border-top: 1px solid var(--hairline);
+}
+.deck-progress { position: absolute; top: -1px; left: 0; right: 0; height: 3px; }
+.deck-progress span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .35s ease; }
+[dir="rtl"] .deck-progress span { margin-left: auto; }
+.deck-nav { display: flex; align-items: center; gap: 10px; }
+.deck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: none;
+  color: var(--brand);
+}
+.deck-btn:hover:not(:disabled) { background: var(--hairline); }
+.deck-btn:disabled { opacity: .35; cursor: default; }
+.deck-prev, .deck-next, .deck-full { padding: 0; }
+.deck-prev { --i: var(--i-prev); }
+.deck-next { --i: var(--i-next); }
+[dir="rtl"] :is(.deck-prev, .deck-next)::before { transform: scaleX(-1); }
+.deck-end { --i: var(--i-close); justify-self: start; }
+.deck-full { --i: var(--i-full); justify-self: end; }
+.deck-full[aria-pressed="true"] { --i: var(--i-full-exit); }
+.deck-count { min-width: 4.5em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-soft); direction: ltr; unicode-bidi: isolate; } /* "2 / 18" myös arabiaksi */
+
+/* Esityksen aikana näkymä on oma vieritysalueensa ikkunan ja ohjauspalkin välissä. Kukin dia täyttää
+   alueen, joten kannen ja kaistojen pohjaväri ulottuu reunasta reunaan. Skripti skaalaa dian sisällön
+   (zoom) ruutuun sopivaksi; jos se ei silti mahdu, dia vierii. */
+.deck-on body { overflow: hidden; }
+.deck-on header, .deck-on footer, .deck-on .toc { display: none; }
+.deck-on main {
+  position: fixed;
+  inset: 0 0 calc(var(--deck-h) + env(safe-area-inset-bottom, 0px)) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.deck-on .view { display: flex; flex-direction: column; min-height: 100%; }
+.deck-on .view > * { display: none; }
+.deck-on .view > .on { display: flex; align-items: center; flex: 1 0 auto; }
+.deck-on .view > .on-head { flex: none; }
+.deck-on .view > .on > .wrap { width: 100%; padding-block: clamp(28px, 6vh, 72px); }
+@media print { .deck, .deck-open { display: none !important; } }
+@media (max-width: 520px) {
+  .deck { gap: 8px; }
+  .deck-nav { gap: 6px; }
+  .deck-count { min-width: 3.8em; font-size: .8125rem; }
+  .deck-end { width: 44px; padding: 0; font-size: 0; gap: 0; } /* pelkkä ikoni; teksti jää painikkeen nimeksi */
+}
+
 @media (max-width: 860px) {
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duo--3 { grid-template-columns: 1fr; }
@@ -585,6 +688,7 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
         <a href="#opiskelijalle" aria-current="page">Õppijale</a>
         <a href="#esittely">Rühma tutvustus</a>
       </nav>
+      <button type="button" class="deck-open" title="Näita avatud vaadet slaididena" hidden>Slaidiesitlus</button>
       <!--kielet-->
       <details class="lang">
         <summary aria-label="Kieli / Language: Eesti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><svg class="flag" viewBox="0 0 33 21" width="25" height="16" aria-hidden="true" focusable="false"><rect width="33" height="21" fill="#fff"/><rect width="33" height="7" fill="#0072CE"/><rect y="7" width="33" height="7" fill="#000"/></svg><span>Eesti</span></summary>
@@ -1381,6 +1485,17 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
   </div>
 </footer>
 
+<nav class="deck" aria-label="Slaidiesitluse juhtimine" hidden>
+  <div class="deck-progress" aria-hidden="true"><span></span></div>
+  <button type="button" class="deck-btn deck-end" title="Lõpeta">Lõpeta</button>
+  <div class="deck-nav">
+    <button type="button" class="deck-btn deck-prev" aria-label="Eelmine slaid" title="Eelmine slaid"></button>
+    <span class="deck-count" role="status" aria-live="polite"></span>
+    <button type="button" class="deck-btn deck-next" aria-label="Järgmine slaid" title="Järgmine slaid"></button>
+  </div>
+  <button type="button" class="deck-btn deck-full" aria-label="Täisekraan" title="Täisekraan" aria-pressed="false" hidden></button>
+</nav>
+
 <script>
 /* Kielivalikko: kielen vaihto säilyttää avoimen näkymän (#opiskelijalle tai #esittely), ja valikko
    sulkeutuu, kun sen ulkopuolelle napsautetaan tai painetaan Esc. */
@@ -1570,12 +1685,159 @@ footer .note { flex-basis: 100%; font-size: .875rem; }
     root.classList.add('anim');
     check();
     window.addEventListener('scroll', queue, { passive: true });
+    /* Diaesityksessä näkymä vierii omana alueenaan, ja dian vaihto pyytää tarkistusta itse. */
+    document.addEventListener('scroll', queue, { passive: true, capture: true });
+    document.addEventListener('jr:check', queue);
     window.addEventListener('resize', queue);
     window.addEventListener('hashchange', queue);
     window.addEventListener('load', queue);
   } catch (err) {
     root.classList.remove('anim');
   }
+})();
+</script>
+
+<script>
+/* Diaesitys. Painike näyttää avoimen näkymän dioina. Diat ovat näkymän omia osia (kansi, osiot ja
+   kaistat), joten sisältöä ei ylläpidetä kahdessa paikassa. Näppäimet: nuolet, PageUp/PageDown,
+   välilyönti, Home/End, F (koko näyttö) ja Esc. Kosketusnäytöllä diaa vaihdetaan pyyhkäisemällä.
+   Ilman skriptiä painike pysyy piilossa. */
+(function () {
+  var root = document.documentElement;
+  var open = document.querySelector('.deck-open');
+  var deck = document.querySelector('.deck');
+  var main = document.querySelector('main');
+  if (!open || !deck || !main) return;
+  var prev = deck.querySelector('.deck-prev');
+  var next = deck.querySelector('.deck-next');
+  var full = deck.querySelector('.deck-full');
+  var count = deck.querySelector('.deck-count');
+  var bar = deck.querySelector('.deck-progress span');
+  var rtl = root.dir === 'rtl';
+  var slides = [], parts = [], view = null, i = 0, active = false;
+
+  /* Diat: kaista ja sitä seuraava otsikoton osio kuuluvat yhteen. */
+  function build(v) {
+    var kids = Array.prototype.slice.call(v.children), out = [];
+    for (var k = 0; k < kids.length; k++) {
+      var s = [kids[k]], n = kids[k + 1];
+      if (kids[k].classList.contains('band') && n && n.classList.contains('block') && !n.querySelector('.sec-head')) { s.push(n); k++; }
+      out.push(s);
+    }
+    return out;
+  }
+
+  /* Sisältö skaalataan ruutuun: isolla näytöllä hieman suuremmaksi, pitkä dia pienemmäksi. */
+  function fit() {
+    var wraps = slides[i].map(function (el) { return el.firstElementChild; });
+    var wide = main.clientWidth >= 1200;
+    var z = wide ? Math.min(1.35, main.clientWidth / 1180) : 1;
+    var min = main.clientWidth < 700 ? .8 : .6;
+    function set(v) { wraps.forEach(function (w) { w.style.zoom = v === 1 ? '' : v.toFixed(3); }); }
+    function height() { return wraps.reduce(function (h, w) { return h + w.getBoundingClientRect().height; }, 0); }
+    set(z);
+    for (var n = 0; n < 3; n++) {
+      var h = height(), avail = main.clientHeight;
+      if (h <= avail + 1 || z <= min) break;
+      z = Math.max(min, z * avail / h);
+      set(z);
+    }
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    parts.forEach(function (el) { el.classList.remove('on', 'on-head'); });
+    slides[i].forEach(function (el) { el.classList.add('on'); });
+    if (slides[i].length > 1) slides[i][0].classList.add('on-head');
+    main.scrollTop = 0;
+    fit();
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    document.dispatchEvent(new Event('jr:check'));
+  }
+
+  function start() {
+    view = document.querySelector('.view:not([hidden])');
+    if (!view) return;
+    slides = build(view);
+    parts = Array.prototype.slice.call(view.children);
+    active = true;
+    root.classList.add('deck-on');
+    deck.hidden = false;
+    main.tabIndex = -1;
+    show(0);
+    next.focus();
+  }
+
+  function end() {
+    if (!active) return;
+    var at = slides[i][0];
+    active = false;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    parts.forEach(function (el) {
+      el.classList.remove('on', 'on-head');
+      if (el.firstElementChild) el.firstElementChild.style.zoom = '';
+    });
+    root.classList.remove('deck-on');
+    deck.hidden = true;
+    main.removeAttribute('tabindex');
+    if (i === 0) window.scrollTo({ top: 0, behavior: 'instant' });
+    else at.scrollIntoView({ behavior: 'instant' });
+    open.focus();
+    document.dispatchEvent(new Event('jr:check'));
+  }
+
+  function toggleFull() {
+    if (!full || full.hidden) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else root.requestFullscreen().catch(function () {});
+  }
+
+  open.hidden = false;
+  open.addEventListener('click', start);
+  deck.querySelector('.deck-end').addEventListener('click', end);
+  prev.addEventListener('click', function () { show(i - 1); });
+  next.addEventListener('click', function () { show(i + 1); });
+
+  if (full && document.fullscreenEnabled && root.requestFullscreen) {
+    full.hidden = false;
+    full.addEventListener('click', toggleFull);
+    document.addEventListener('fullscreenchange', function () {
+      full.setAttribute('aria-pressed', document.fullscreenElement ? 'true' : 'false');
+    });
+  }
+
+  window.addEventListener('resize', function () { if (active) fit(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!active || e.altKey || e.ctrlKey || e.metaKey) return;
+    var fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    var k = e.key;
+    if (k === 'Escape') end();
+    else if (k === fwd || k === 'PageDown' || (k === ' ' && !e.shiftKey && !e.target.closest('button'))) show(i + 1);
+    else if (k === back || k === 'PageUp' || (k === ' ' && e.shiftKey && !e.target.closest('button'))) show(i - 1);
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1);
+    else if (k === 'f' || k === 'F') toggleFull();
+    else return;
+    e.preventDefault();
+  });
+
+  /* Pyyhkäisy: vaakasuuntainen liike vaihtaa diaa, pystysuuntainen vierittää pitkää diaa. */
+  var x0 = null, y0 = 0;
+  main.addEventListener('touchstart', function (e) {
+    if (!active || e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  main.addEventListener('touchend', function (e) {
+    if (!active || x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    show(i + ((dx < 0) !== rtl ? 1 : -1));
+  }, { passive: true });
 })();
 </script>
 </body>

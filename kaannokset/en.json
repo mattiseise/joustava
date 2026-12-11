@@ -8,6 +8,8 @@
  "Näkökulma": "View",
  "Opiskelijalle": "For students",
  "Ryhmän esittely": "About the group",
+ "Näytä avoin näkymä dioina": "Show the open view as slides",
+ "Diaesitys": "Slideshow",
  "Business College Helsinki · Tieto- ja viestintätekniikan perustutkinto": "Business College Helsinki · Vocational Qualification in Information and Communications Technology",
  "<span class=\"star-mark\" aria-hidden=\"true\"></span>Esittely sinulle, joka mietit, olisiko Joustava sinulle oikea paikka": "<span class=\"star-mark\" aria-hidden=\"true\"></span>An introduction for you, if you are wondering whether Joustava is the right place for you",
  "Joustava <em>opiskeluryhmä</em>": "Joustava <em>study group</em>",
@@ -295,5 +297,10 @@
  "<span>Sama tutkinto ja sama osaaminen.</span> <span>Oma tahti, oma polku.</span>": "<span>Same qualification, same skills.</span> <span>Your own pace, your own path.</span>",
  "Joustava opiskeluryhmä · Business College Helsinki": "Joustava study group · Business College Helsinki",
  "Tieto- ja viestintätekniikan perustutkinto": "Vocational Qualification in Information and Communications Technology",
- "Sisältöä on muokattu tekoälyllä": "Content edited with AI"
+ "Sisältöä on muokattu tekoälyllä": "Content edited with AI",
+ "Diaesityksen ohjaus": "Slideshow controls",
+ "Lopeta": "Exit",
+ "Edellinen dia": "Previous slide",
+ "Seuraava dia": "Next slide",
+ "Koko näyttö": "Full screen"
 }
